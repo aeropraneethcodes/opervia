@@ -1,0 +1,7 @@
+.opervia/
+node_modules/
+public/bundle.js*
+.DS_Store
+.env*
+*-codes.txt
+Opervia-*.txt

@@ -1137,3 +1137,11 @@
   .arrival .access-card .arrival-description { margin: 8px 0 16px; }
   .arrival .account-form { gap: 12px; }
 }
+
+/* Keep the sign-in introduction compact on desktop and mobile. */
+.arrival .access-card .login-title {
+  font-size: clamp(34px, 3.9vw, 62px);
+}
+.arrival .access-card .login-description {
+  font-size: clamp(15px, 1.4vw, 21px);
+}

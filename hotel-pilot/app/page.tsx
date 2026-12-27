@@ -8,7 +8,6 @@ export default async function Page({
 }) {
   const params = await searchParams
   const initial = Date.now()
-  if (params.demo === "1") return <Workspace initial={initial} />
   if (params.workspace === "1") return <Workspace initial={initial} liveEntry />
   return (
     <PilotEntry

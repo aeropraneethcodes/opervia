@@ -110,9 +110,6 @@ function Account() {
           <button className="btn primary" onClick={() => connect({ type: "read", refresh: true })}>
             Refresh workspace
           </button>
-          <a className="btn" href="/?demo=1">
-            Explore demo mode
-          </a>
           <button className="btn" onClick={() => void signOut()}>
             Sign out
           </button>

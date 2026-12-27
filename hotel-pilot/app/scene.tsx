@@ -1,6 +1,6 @@
 "use client"
 import { useState, useEffect, type ReactNode } from "react"
-import { ArrowUpRight, Sun, Moon, LogOut } from "lucide-react"
+import { Sun, Moon, LogOut } from "lucide-react"
 import { Mark, today, time } from "./ui"
 import { signOut } from "./access"
 
@@ -66,14 +66,10 @@ export function HotelScene({
         </a>
         <div className="arrival-links">
           <Lighting {...theme} />
-          {inside ? (
+          {inside && (
             <button className="visit" onClick={() => void signOut()}>
               Sign out <LogOut size={16} />
             </button>
-          ) : (
-            <a className="visit" href="/?demo=1">
-              Explore demo <ArrowUpRight size={17} />
-            </a>
           )}
         </div>
       </header>
@@ -85,13 +81,12 @@ export function HotelScene({
             <strong>Opervia</strong>
             <span>Hotel operations workspace</span>
           </div>
-          <div className="lobby-clock">
-            <div>{date}</div>
-            <time>
-              {clock[0]}
-              <span>{clock[1]}</span>
-            </time>
-            <div className="local-time">Eastern Time</div>
+
+          <div className="entry-clock" aria-label="Current Eastern Time">
+            <div className="entry-clock-time" key={clock.join(" ")}>
+              {clock[0]} <span>{clock[1]}</span>
+            </div>
+            <div className="entry-clock-meta">{date} · ET</div>
           </div>
         </div>
       </main>

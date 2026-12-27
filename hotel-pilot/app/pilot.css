@@ -1145,3 +1145,33 @@
 .arrival .access-card .login-description {
   font-size: 16px;
 }
+
+/* A compact sign-in card, with comfortable tap targets on small screens. */
+.arrival .access-card:has(.login-title) {
+  width: min(100%, 500px);
+  padding: clamp(22px, 2.4vw, 34px);
+  border-radius: 24px;
+}
+.arrival .access-card:has(.login-title) .login-description {
+  margin: 8px 0 20px;
+}
+.arrival .access-card:has(.login-title) .account-form {
+  gap: 14px;
+}
+.arrival .access-card:has(.login-title) .account-form label,
+.arrival .access-card:has(.login-title) .entry-link,
+.arrival .access-card:has(.login-title) .entry-change {
+  font-size: 15px;
+}
+.arrival .access-card:has(.login-title) .account-form input:not([type="checkbox"]) {
+  min-height: 48px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+.arrival .access-card:has(.login-title) .arrival-submit {
+  min-height: 48px;
+  font-size: 16px;
+}
+.arrival .access-card:has(.login-title) .entry-change {
+  margin-top: 18px;
+}

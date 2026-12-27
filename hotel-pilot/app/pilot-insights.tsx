@@ -43,7 +43,7 @@ export function PilotInsights() {
       const url = URL.createObjectURL(await r.blob())
       const a = document.createElement("a")
       a.href = url
-      a.download = "opervia-activity.csv"
+      a.download = "stayline-activity.csv"
       a.click()
       setTimeout(() => URL.revokeObjectURL(url), 2000)
     } catch (e) {

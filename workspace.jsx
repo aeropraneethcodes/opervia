@@ -13,7 +13,7 @@ const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximum
 const MGR=[['Overview',LayoutDashboard],['Team',UsersRound],['Properties',Building2],['Training',GraduationCap],['Procedures',BookOpen],['Inbox',MessageSquare],['Workforce analytics',ChartColumn],['Activity',History]]
 const EMP=[['My shift',LayoutDashboard],['My training',GraduationCap],['Practice lab',PanelTop],['Procedures',BookOpen],['Ask a manager',MessageSquare],['My progress',ChartColumn]]
 function saveFile(file,txt){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=file;a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
-function Brand(){return <div className="brand"><img src="/favicon.svg" width="39" height="39" alt=""/>Opervia</div>}
+function Brand(){return <div className="brand"><img src="/favicon.svg" width="39" height="39" alt=""/>Stayline</div>}
 function Code({title,value}){const [copied,set]=useState(false);return <div className="code"><strong>{title}</strong><div><code>{value}</code><button className="icon" aria-label={'Copy '+title} onClick={async()=>{try{await navigator.clipboard.writeText(value);set(true);setTimeout(()=>set(false),1800)}catch{window.prompt('Copy the code',value)}}}>{copied?<Check/>:<Copy/>}</button></div></div>}
 function Login({api,busy,error,initialized,issued,onLogin}){
  const [code,set]=useState(''),[show,toggle]=useState(false),[saved,ack]=useState(false)
@@ -21,15 +21,15 @@ function Login({api,busy,error,initialized,issued,onLogin}){
  <section className="loginPanel"><Brand/><div className="loginForm">
  {issued?<><h1>Save your codes</h1><p>Each code opens a different workspace. Keep the manager code private. Save both before opening the manager workspace. That activates them.</p>
  <Code title="Manager" value={issued.manager}/><Code title="Employee · Alex Rivera" value={issued.employee}/>
- <button className="textbtn" onClick={()=>saveFile('Opervia-private-codes.txt','Private Opervia demo sign-ins\n\nManager\n'+issued.manager+'\n\nEmployee · Alex Rivera\n'+issued.employee+'\n\nKeep this file private. Use codes only for this demo.\n')}><Download/>Save both codes</button>
+ <button className="textbtn" onClick={()=>saveFile('Stayline-private-codes.txt','Private Stayline demo sign-ins\n\nManager\n'+issued.manager+'\n\nEmployee · Alex Rivera\n'+issued.employee+'\n\nKeep this file private. Use codes only for this demo.\n')}><Download/>Save both codes</button>
  <label className="check"><input type="checkbox" checked={saved} onChange={e=>ack(e.target.checked)}/>I saved the codes somewhere private.</label>
  <button className="primary full" disabled={!saved||busy} onClick={()=>onLogin(issued.manager)}>Open manager workspace</button></>:
- initialized===false?<><h1>Welcome to Opervia</h1><p>Set up a hotel training demo with a manager account and a front desk trainee. Each gets a personal sign-in code.</p>
+ initialized===false?<><h1>Welcome to Stayline</h1><p>Set up a hotel training demo with a manager account and a front desk trainee. Each gets a personal sign-in code.</p>
  <div className="init"><div><span><Building2/></span><div><strong>Manager</strong><small>Coach the team and review sign-offs</small></div></div><div><span><GraduationCap/></span><div><strong>Employee</strong><small>Practice the next shift and ask for help</small></div></div></div>
  <button className="primary full" disabled={busy} onClick={()=>api({action:'prepare'})}><KeyRound/>{busy?'Creating accounts…':'Create sign-in codes'}</button>
  <small className="help">Use fictional records during the demo.</small></>:
  <form onSubmit={e=>{e.preventDefault();onLogin(code)}}>
- <h1>{initialized===null?'Opervia':'Welcome back'}</h1><p>{initialized===null?'Opening your training workspace…':'Sign in to your hotel training workspace.'}</p>
+ <h1>{initialized===null?'Stayline':'Welcome back'}</h1><p>{initialized===null?'Opening your training workspace…':'Sign in to your hotel training workspace.'}</p>
  <label htmlFor="personal">Personal access code</label>
  <div className="pass"><KeyRound/><input id="personal" type={show?'text':'password'} value={code} placeholder="Enter your code" autoCapitalize="off" autoComplete="current-password" spellCheck="false" required onChange={e=>set(e.target.value)}/><button type="button" className="icon" aria-label={show?'Hide code':'Show code'} onClick={()=>toggle(!show)}>{show?<EyeOff/>:<Eye/>}</button></div>
  <button type="submit" className="primary full" disabled={busy||initialized===null}>{busy?'Opening workspace…':'Sign in'}</button>
@@ -78,7 +78,7 @@ export default function Workspace(){
   const gen=generation.current
   try{
    const res=await fetch('/api/workspace',{method:'POST',headers:{'content-type':'application/json'},cache:'no-store',body:JSON.stringify({...body,code:key,revision:pack?.revision})})
-   if(!res.headers.get('content-type')?.includes('application/json'))throw Error('Open Opervia through its private link and try again.')
+   if(!res.headers.get('content-type')?.includes('application/json'))throw Error('Open Stayline through its private link and try again.')
    const result=await res.json()
    if(generation.current!==gen)return
    if(!res.ok){
@@ -173,7 +173,7 @@ function Analytics({data,staff,inbox,hotels}){
  const cols=['Property','Staff','Signed off','Days to sign-off','Reply time (min)','Coaching (min)']
  const events=staff.flatMap(e=>e.coaching),replies=inbox.filter(q=>q.firstReply),finished=staff.filter(e=>e.signed),minutes=events.reduce((n,t)=>n+t.minutes,0)
  const mistakes=data.units.map(m=>({title:m.title,count:staff.filter(e=>e.plan.includes(m.id)&&e.results[m.id]?.first===false).length})).filter(m=>m.count).sort((a,b)=>b.count-a.count)
- return <><Header title="Workforce analytics" sub="Sample records and activity for the selected properties."><button onClick={()=>saveCSV('opervia-workforce.csv',[cols,...report])}><Download/>Export summary</button></Header>
+ return <><Header title="Workforce analytics" sub="Sample records and activity for the selected properties."><button onClick={()=>saveCSV('stayline-workforce.csv',[cols,...report])}><Download/>Export summary</button></Header>
  <div className="stats"><Stat icon={CheckCircle2} label="Signed off" value={finished.length+'/'+staff.length} sub="Active staff"/><Stat icon={CalendarCheck} label="Time to sign-off" value={finished.length?duration(avg(finished.map(e=>e.signed-e.start))):'—'} sub="Average from start date"/><Stat icon={MessageSquare} label="First response" value={replies.length?duration(avg(replies.map(q=>q.firstReply-q.created))):'—'} sub={'Across '+replies.length+' answered questions'}/><Stat icon={Clock3} label="Coaching" value={minutes+' min'} sub="Recorded by managers"/></div>
  <Panel title="Property comparison" sub="Averages use completed sign-offs and answered questions only."><div className="scroll"><table><thead><tr>{cols.map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{report.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table></div></Panel>
  <div className="grid"><Panel title="Where staff needed another try" sub="First attempts missed, by exercise.">{mistakes.map((m,i)=><Row key={i} action={<b>{m.count}</b>}>{m.title}</Row>)}{!mistakes.length&&<Empty>No first-attempt errors recorded.</Empty>}</Panel>
@@ -207,7 +207,7 @@ function ModalBody({dialog:d,close,error,data,property,show,save,busy,manager,sc
  const hotelSelector=manager?<ListSelect name="hotel" label="Property" initial={x.hotel||s.hotel||(property==='all'?data.hotels[0].id:property)} items={data.hotels}/>:null
  const trackSelector=<ListSelect name="track" label="Role" initial={x.tracks?.[0]||s.track||tracks[0]} items={tracks}/>
  const live=<label className="check"><input type="checkbox" name="live" defaultChecked={x.live||false}/>I reviewed this content. Publish it to staff.</label>
- if(d.type==='issued')return wrap('Employee sign-in',<><p>Save this personal code now. You can replace it later from Team.</p><Code title={d.name} value={d.key}/><div className="buttons end"><button onClick={()=>saveFile('Opervia-employee.txt',d.name+'\nEmployee access code\n'+d.key+'\nKeep private.')}><Download/>Save code</button><button className="primary" onClick={close}>Done</button></div></>)
+ if(d.type==='issued')return wrap('Employee sign-in',<><p>Save this personal code now. You can replace it later from Team.</p><Code title={d.name} value={d.key}/><div className="buttons end"><button onClick={()=>saveFile('Stayline-employee.txt',d.name+'\nEmployee access code\n'+d.key+'\nKeep private.')}><Download/>Save code</button><button className="primary" onClick={close}>Done</button></div></>)
  if(d.type==='hotel')return form(x.id?'Edit property':'Add property','Save property',async f=>{const r=await save({action:'hotel',...f,id:x.id,system:f.system.trim(),confirmed:f.confirmed==='on'},'Property saved');if(r&&!x.id&&property!=='all')scope(r.info.id)},<>
  <Field name="name" label="Hotel name" maxLength={80} defaultValue={x.name}/><Field label="Hotel software (optional)"><input list="systems" name="system" maxLength={80} defaultValue={x.system}/><datalist id="systems"><option value="HotelKey"/><option value="SynXis"/><option value="OPERA Cloud"/></datalist></Field>
  <label className="check"><input type="checkbox" name="confirmed" defaultChecked={x.confirmed}/>The property has confirmed this system.</label></>)

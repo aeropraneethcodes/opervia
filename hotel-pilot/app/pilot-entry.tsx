@@ -107,7 +107,7 @@ export function PilotEntry({
             <KeyRound />
             <span>
               <b>Use a recovery key</b>
-              <small>Reset an Opervia password</small>
+              <small>Reset an Stayline password</small>
             </span>
             <ArrowRight />
           </button>
@@ -183,7 +183,7 @@ export function PilotEntry({
             </label>
           )}
           <label>
-            {view === "login" ? "Password" : "New Opervia password"}
+            {view === "login" ? "Password" : "New Stayline password"}
             <span className="password-field">
               <input
                 name="password"
@@ -192,7 +192,7 @@ export function PilotEntry({
                 minLength={view === "login" ? 1 : 15}
                 maxLength={256}
                 autoComplete={view === "login" ? "current-password" : "new-password"}
-                placeholder={view === "login" ? "Your Opervia password" : "At least 15 characters"}
+                placeholder={view === "login" ? "Your Stayline password" : "At least 15 characters"}
               />
               <button
                 aria-label={reveal ? "Hide password" : "Show password"}
@@ -238,7 +238,7 @@ export function PilotEntry({
             </label>
           </div>
           {view === "register" && (
-            <small>Choose a separate password for Opervia. We’ll give you a recovery key to save.</small>
+            <small>Choose a separate password for Stayline. We’ll give you a recovery key to save.</small>
           )}
           {error && (
             <div role="alert" className="entry-error">
@@ -262,7 +262,7 @@ export function PilotEntry({
       )}
       {(view === "login" || view === "register") && (
         <div className="entry-change">
-          {view === "login" ? "New to Opervia?" : "Already have an account?"}{" "}
+          {view === "login" ? "New to Stayline?" : "Already have an account?"}{" "}
           <button
             type="button"
             className="entry-link"

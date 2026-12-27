@@ -42,7 +42,7 @@ export async function GET(req: Request) {
           } catch (e) { controller.error(e) }
         }
       })
-      return new Response(stream, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="opervia-activity.csv"', "cache-control": "private, no-store" } })
+      return new Response(stream, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="stayline-activity.csv"', "cache-control": "private, no-store" } })
     }
     const counts = await db.all<{ kind: string; n: number; passes: number; total: number }>(sql`
       SELECT kind, count(*) n, sum(CASE WHEN value=100 THEN 1 ELSE 0 END) passes, coalesce(sum(value),0) total

@@ -218,7 +218,7 @@ nav button > svg,
 .navBase button > svg {
   color: #c5d5ed;
 }
-nav button:nth-child(3)[aria-label="Ask Opervia"] > svg {
+nav button:nth-child(3)[aria-label="Ask Stayline"] > svg {
   color: #e4d49f;
 }
 nav button:hover,

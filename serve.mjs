@@ -60,7 +60,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  server.on('error',err=>{console.error(err.code==='EADDRINUSE'?'Port 4327 is busy. Close the earlier demo before starting another.':err.message);process.exitCode=1})
  server.listen(4327,'127.0.0.1',()=>{
   const url='http://'+host+'/'
-  console.log('Opervia is ready. Open '+url+' and keep this window open. Press Control+C to stop.')
+  console.log('Stayline is ready. Open '+url+' and keep this window open. Press Control+C to stop.')
   if(process.argv.includes('--open')&&process.platform==='darwin')spawn('open',[url],{stdio:'ignore'}).on('error',()=>console.log('Open the local address above in your browser.'))
  })
 }

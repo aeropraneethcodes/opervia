@@ -117,7 +117,7 @@ function learn(d,id,b,now){
  return {correct,feedback:check.reason}
 }
 export async function operate(store,account,b,now=Date.now()){
- if(!account)fail('Open Opervia with the account that owns this demo.',401)
+ if(!account)fail('Open Stayline with the account that owns this demo.',401)
  if(!b||typeof b.action!=='string')fail('Request missing.')
  let rec=await store.load(account)
  if(b.action==='status')return {initialized:!!rec}

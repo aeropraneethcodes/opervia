@@ -122,8 +122,8 @@ export function Overview() {
                 <CircleAlert size={16} /> Report issue
               </button>
             )}
-            <button onClick={() => go("Ask Opervia")}>
-              <Sun size={16} /> Ask Opervia
+            <button onClick={() => go("Ask Stayline")}>
+              <Sun size={16} /> Ask Stayline
             </button>
           </div>
         </div>
@@ -622,7 +622,7 @@ function Query({ q }: { q: Ask }) {
       <div className="reply">
         <Sun size={22} />
         <div className="grow stack">
-          <b>Opervia</b>
+          <b>Stayline</b>
           <p className="pre">{q.answer}</p>
           {doc && (
             <button
@@ -759,7 +759,7 @@ function Assistant() {
   return (
     <div className="stack chat">
       <Heading
-        title="Ask Opervia"
+        title="Ask Stayline"
         sub="Answers use the selected property’s approved procedures and shift records."
       >
         {history.length > 0 && (
@@ -870,7 +870,7 @@ function Reports() {
     a.href = URL.createObjectURL(
       new Blob([rows.map((row) => row.map(quote).join(",")).join("\r\n")], { type: "text/csv" }),
     )
-    a.download = isDemo ? "opervia-sample.csv" : "opervia-pilot.csv"
+    a.download = isDemo ? "stayline-sample.csv" : "stayline-pilot.csv"
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 2000)
   }
@@ -913,7 +913,7 @@ function Reports() {
             return (
               <div key={group}>
                 <h3>
-                  {group} <small>{count(n, "record")}</small>
+                  {group === "Opervia" ? "Stayline" : group} <small>{count(n, "record")}</small>
                 </h3>
                 <div className="spread">
                   Average time to independence<b>{mean("minutes")} min</b>
@@ -1044,7 +1044,7 @@ export function Pages() {
         </div>
       )
     }
-    case "Ask Opervia":
+    case "Ask Stayline":
       return <Assistant />
     case "Shifts":
       return <Shifts />

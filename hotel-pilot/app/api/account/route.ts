@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     req.headers.get("sec-fetch-site") === "cross-site" ||
     req.headers.get("content-type")?.split(";")[0].trim() !== "application/json"
   )
-    return fail("Open Opervia directly in a browser.", 403)
+    return fail("Open Stayline directly in a browser.", 403)
   if (Number(req.headers.get("content-length")) > 4096) return fail("Please shorten your entry.")
   try {
     const raw = await req.text()
@@ -81,7 +81,7 @@ export async function POST(req: Request) {
     if (!email) return fail("Enter a valid email address.")
     const password = body.password
     if (typeof password !== "string" || !password || password.length > 256)
-      return fail("Enter an Opervia password of up to 256 characters.")
+      return fail("Enter an Stayline password of up to 256 characters.")
     if (
       action !== "login" &&
       (Array.from(password.trim()).length < 15 || password.toLowerCase() === email)

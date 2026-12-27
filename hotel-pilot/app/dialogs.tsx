@@ -104,7 +104,7 @@ function Account() {
       ) : (
         <>
           <p>
-            Changes in this workspace are saved for your team. Each person uses their own Opervia sign-in
+            Changes in this workspace are saved for your team. Each person uses their own Stayline sign-in
             and a single-use team invitation.
           </p>
           <button className="btn primary" onClick={() => connect({ type: "read", refresh: true })}>
@@ -130,7 +130,7 @@ function Find() {
   const entries = [
     ...[
       "Overview",
-      "Ask Opervia",
+      "Ask Stayline",
       "Inbox",
       "Shifts",
       "Training",
@@ -248,8 +248,8 @@ function People() {
           >
             View overview
           </button>
-          <button className="btn" onClick={() => go("Ask Opervia", h)}>
-            Ask Opervia
+          <button className="btn" onClick={() => go("Ask Stayline", h)}>
+            Ask Stayline
           </button>
           {u.access === "Owner" && (
             <button className="btn" onClick={() => open("hotel", h, h)}>
@@ -337,21 +337,21 @@ function People() {
             try {
               const url = window.location.origin + "/?signup=1"
               await navigator.clipboard.writeText(
-                "You’re invited to Opervia. Create an account at " +
+                "You’re invited to Stayline. Create an account at " +
                   url +
                   " or sign in if you already have one. Save your recovery key, choose Join a team and enter this private code within seven days.\n\n" +
                   text,
               )
               toast("Invitation copied")
             } catch {
-              toast("Copy the code above and share the Opervia link separately.")
+              toast("Copy the code above and share the Stayline link separately.")
             }
           }}
         >
           <Copy size={17} /> Copy invitation with link
         </button>
         <p>
-          They can create an Opervia account with their email, save the recovery key and choose{" "}
+          They can create an Stayline account with their email, save the recovery key and choose{" "}
           <b>Join a team</b>.
         </p>
       </ModalShell>
@@ -1087,7 +1087,7 @@ export function Dialogs() {
           <p>
             {enhanced
               ? "Claude can rank candidate excerpts using the question and matching text."
-              : "Opervia searches approved procedures by phrase and topic."}{" "}
+              : "Stayline searches approved procedures by phrase and topic."}{" "}
             Answers quote the selected hotel’s text. Only people with the right access can publish
             procedures, assign training or close reports.
           </p>
@@ -1160,7 +1160,7 @@ export function Dialogs() {
       return (
         <ModalShell title="Rate the pilot">
           <p>
-            How useful has Opervia been for your work? Your rating is recorded with your workspace ID and
+            How useful has Stayline been for your work? Your rating is recorded with your workspace ID and
             role.
           </p>
           <Form
@@ -1190,7 +1190,7 @@ export function Dialogs() {
             onSave={(d) => send({ ...d, type: "measure", correct: !!d.correct }, "Observation saved")}
           >
             <PropertyField />
-            <Select name="group" label="Training method" list={["Baseline", "Opervia"]} />
+            <Select name="group" label="Training method" list={[["Baseline", "Baseline"], ["Opervia", "Stayline"]]} />
             <Field
               name="minutes"
               type="number"

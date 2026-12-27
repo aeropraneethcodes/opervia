@@ -45,7 +45,7 @@ import { Overview, Pages } from "./pages"
 import { Dialogs } from "./dialogs"
 const localKey = "opervia.v4"
 const groups = [
-  ["Workspace", ["Overview", "Ask Opervia", "Inbox", "Shifts"], [LayoutGrid, Sun, Inbox, CalendarClock]],
+  ["Workspace", ["Overview", "Ask Stayline", "Inbox", "Shifts"], [LayoutGrid, Sun, Inbox, CalendarClock]],
   ["People", ["Team", "Training", "Knowledge base"], [Users, GraduationCap, BookOpen]],
   [
     "Management",
@@ -343,7 +343,7 @@ export default function Workspace({
             </>
           ) : (
             <>
-              <h1>Opervia</h1>
+              <h1>Stayline</h1>
               <p role="status" className="arrival-description">
                 Opening your hotel workspace…
               </p>
@@ -358,9 +358,9 @@ export default function Workspace({
       <div className={"shell " + (nav ? "showNav " : "") + (slim ? "slim" : "")}>
         {nav && <button className="shade" aria-label="Close navigation" onClick={() => setNav(false)} />}
         <aside>
-          <button className="brand" onClick={() => go("Overview")} aria-label="Opervia home">
+          <button className="brand" onClick={() => go("Overview")} aria-label="Stayline home">
             <Mark />
-            <span>Opervia</span>
+            <span>Stayline</span>
           </button>
           <nav>
             {groups.map(([label, pages, icons]) => {

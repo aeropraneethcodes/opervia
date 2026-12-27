@@ -38,11 +38,7 @@ export function Lighting({ light, toggle }: { light: Theme; toggle: () => void }
     </button>
   )
 }
-export function HotelScene({
-  initial,
-  children,
-  inside = false,
-}: {
+export function HotelScene({ initial, children, inside = false }: {
   initial: number
   children: ReactNode
   inside?: boolean
@@ -60,34 +56,18 @@ export function HotelScene({
     <div className="arrival" data-light={theme.light}>
       <div className="arrival-backdrop" aria-hidden="true" />
       <header className="arrival-head">
-        <a className="wordmark" href="/">
-          <Mark />
-          <span>Opervia</span>
-        </a>
+        <a className="wordmark" href="/" aria-label="Stayline home"><Mark /><span>Stayline</span></a>
         <div className="arrival-links">
           <Lighting {...theme} />
-          {inside && (
-            <button className="visit" onClick={() => void signOut()}>
-              Sign out <LogOut size={16} />
-            </button>
-          )}
+          {inside && <button className="visit" onClick={() => void signOut()}>Sign out <LogOut size={16} /></button>}
         </div>
       </header>
       <main className="arrival-body">
         <section className="access-card">{children}</section>
-        <div className="arrival-brand">
-          <img src="/opervia-brand.svg" alt="" className="brand-art" />
-          <div className="brand-caption">
-            <strong>Opervia</strong>
-            <span>Hotel operations workspace</span>
-          </div>
-
-          <div className="entry-clock" aria-label="Current Eastern Time">
-            <div className="entry-clock-time" key={clock.join(" ")}>
-              {clock[0]} <span>{clock[1]}</span>
-            </div>
-            <div className="entry-clock-meta">{date} · ET</div>
-          </div>
+        <div className="entry-clock" aria-label="Current Eastern Time">
+          <div className="entry-clock-meta">{date}</div>
+          <div className="entry-clock-time" key={clock.join(" ")}>{clock[0]} <span>{clock[1]}</span></div>
+          <div className="entry-clock-zone">Eastern Time</div>
         </div>
       </main>
     </div>

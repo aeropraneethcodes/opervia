@@ -64,7 +64,7 @@ export async function POST(req: Request) {
       URL.parse(origin)?.host !== req.headers.get("host")) ||
     !req.headers.get("content-type")?.startsWith("application/json")
   )
-    return json({ error: "Open Opervia directly." }, 403)
+    return json({ error: "Open Stayline directly." }, 403)
   const auth = await getAccount(req)
   if (!auth) return json({ login: true }, 401)
   const uid = auth.userId

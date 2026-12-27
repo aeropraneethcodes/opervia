@@ -1,22 +1,22 @@
-# Opervia
+# Stayline
 
-[Open Opervia](https://opervia-hotel-pilot.nativepitch10.chatgpt.site/) · [Explore the demo](https://opervia-hotel-pilot.nativepitch10.chatgpt.site/?demo=1) · [Hotel pilot source](./hotel-pilot/)
+[Open Stayline](https://opervia.aravellisimha.workers.dev/) · [Hotel pilot source](./hotel-pilot/)
 
-Opervia helps hotel teams run a shift, pass work to the next person and turn recurring questions into short practice exercises. Managers can review training, invite staff and export activity from Reports.
+Stayline helps hotel teams run a shift, pass work to the next person and turn recurring questions into short practice exercises. Managers can review training, invite staff and export activity from Reports.
 
 ## Hotel pilot
 
-The current web app lives in [hotel-pilot](./hotel-pilot/README.md). Create an account using an email address and a separate Opervia password. Save the recovery key privately. Hotel owners can create a workspace. Employees join with a private invitation from their manager.
+The current web app lives in [hotel-pilot](./hotel-pilot/README.md). Create an account using an email address and a separate Stayline password. Save the recovery key privately. Hotel owners can create a workspace. Employees join with a private invitation from their manager.
 
 On a personal device, select **Keep me signed in for 30 days** to reopen the workspace automatically. Leave it unchecked on shared computers. The hosted database saves submitted work independently of sign-in preferences. This repository contains the application source, migrations, tests and sample data. Live account and hotel records stay in the hosted database.
 
 ## Original laptop demo
 
-Opervia helps a hotel supervisor turn recurring questions into role-specific practice. A trainee works through a fictional shift, asks for help and looks up local procedures. The supervisor verifies the skill on shift and checks again after a week. The training app has no access to guest records or live hotel systems.
+Stayline helps a hotel supervisor turn recurring questions into role-specific practice. A trainee works through a fictional shift, asks for help and looks up local procedures. The supervisor verifies the skill on shift and checks again after a week. The training app has no access to guest records or live hotel systems.
 
 ## Run the laptop demo
 
-Use Node.js 22 or newer. The prebuilt ZIP includes all client assets. Unzip it, open Terminal in the extracted folder and run `node serve.mjs`. Then open http://127.0.0.1:4327/ in a browser on that computer. On a Mac with Node installed, Start Opervia.command opens the local address for you. Keep the terminal open. Press Control+C to stop.
+Use Node.js 22 or newer. The prebuilt ZIP includes all client assets. Unzip it, open Terminal in the extracted folder and run `node serve.mjs`. Then open http://127.0.0.1:4327/ in a browser on that computer. On a Mac with Node installed, Start Stayline.command opens the local address for you. Keep the terminal open. Press Control+C to stop.
 
 When starting from GitHub source, build once in the repository folder.
 

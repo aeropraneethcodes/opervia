@@ -5,7 +5,6 @@ import { Miniflare } from "miniflare"
 import { randomUUID } from "node:crypto"
 
 // Exercise the complete new account -> team -> reports flow with workerd and D1.
-// Only the legacy platform identity is simulated. The app sessions and queries are real.
 const bundle = await build({
   stdin: {
     contents: `
@@ -13,7 +12,6 @@ const bundle = await build({
       import { POST as operations } from "./app/api/operations/route"
       import { GET as reports } from "./app/api/pilot-data/route"
       export default {fetch(r){
-        globalThis.testIdentity = r.headers.get("test-legacy-id")
         const route = new URL(r.url).pathname
         return route === "/api/account" ? account(r) : route === "/api/operations" ? operations(r) : reports(r)
       }}
@@ -26,21 +24,7 @@ const bundle = await build({
   bundle: true,
   format: "esm",
   external: ["cloudflare:workers", "node:*"],
-  plugins: [
-    {
-      name: "original-id",
-      setup(b) {
-        b.onResolve({ filter: /chatgpt-auth$/ }, (args) => ({
-          path: args.path,
-          namespace: "original-id",
-        }))
-        b.onLoad({ filter: /.*/, namespace: "original-id" }, () => ({
-          contents:
-            "export async function getChatGPTUser(){return globalThis.testIdentity ? {userId:globalThis.testIdentity}:null}",
-        }))
-      },
-    },
-  ],
+
 })
 const worker = new Miniflare({
   modules: true,
@@ -205,33 +189,7 @@ try {
   await send("account", { ...signup, action: "login" }, "", 401)
   assert.equal((await send("operations", { type: "read" }, changed.token)).me, property.me)
   assert.notEqual(changed.recoveryKey, registered.recoveryKey)
-  const transfer = { ...signup, action: "migrate", email: "old@example.org" }
-  await send("account", transfer, "", 403)
-  await send("account", transfer, "", 403, { "test-legacy-id": "no-membership" })
-  const old = {
-    people: [
-      { id: "person", name: "Test", access: "Owner", dept: "Management", hotel: "", account: "old" },
-    ],
-    hotels: [{ id: "abc", name: "Earlier", city: "Test" }],
-    policies: [],
-    tickets: [],
-    lessons: [],
-    assignments: [],
-    shifts: [],
-    audit: [],
-    queries: [],
-    measures: [],
-  }
-  await db.prepare("INSERT INTO portfolios VALUES(?,?,?)").bind("old", 1, JSON.stringify(old)).run()
-  const moved = await send("account", transfer, "", 200, { "test-legacy-id": "old" })
-  const read = await send("operations", { type: "read" }, moved.token)
-  assert.equal(read.view.hotels[0].name, "Earlier")
-  assert.equal(read.me, "person")
-  await send("account", { ...transfer, email: "different@example.com" }, "", 409, {
-    "test-legacy-id": "old",
-  })
   await db.prepare("UPDATE opervia_sessions SET active=0").run()
-  await send("operations", { type: "read" }, moved.token, 401)
   await send("pilot-data", null, changed.token, 401)
   const newMember = await send("account", { ...signup, email: "signup@example.org", remember: true })
   assert.ok(newMember.device && newMember.recoveryKey && !newMember.token)
@@ -251,7 +209,7 @@ try {
   for (let n = 0; n < 12; n++) await send("account", bad, "", 401)
   await send("account", bad, "", 429)
   console.log(
-    "Passed 30-day sign-in, tab sign-in, cookie binding, original membership, invitation, role, CSV, logout, recovery, expiry and throttling tests on isolated D1.",
+    "Passed 30-day sign-in, tab sign-in, cookie binding, invitation, role, CSV, logout, recovery, expiry and throttling tests on isolated D1.",
   )
 } finally {
   await worker.dispose()

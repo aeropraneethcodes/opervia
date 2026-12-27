@@ -1,4 +1,3 @@
-import { getChatGPTUser } from "../../chatgpt-auth"
 import {
   authDB,
   allowAttempt,
@@ -77,7 +76,7 @@ export async function POST(req: Request) {
       return reply({ ok: true }, 200, current?.remembered ? deviceCookie("") : undefined)
     }
     if (action === "status") return reply({ signedIn: !!(await getAccount(req)) })
-    if (!["login", "register", "recover", "migrate"].includes(action)) return fail("Unknown request.")
+    if (!["login", "register", "recover"].includes(action)) return fail("Unknown request.")
     const email = normalEmail(body.email)
     if (!email) return fail("Enter a valid email address.")
     const password = body.password
@@ -132,24 +131,7 @@ export async function POST(req: Request) {
       ])
       if (!changed.meta.changes) return fail("That key has already been used.", 409)
     } else {
-      let uid = "member_" + crypto.randomUUID()
-      if (action === "migrate") {
-        // A typed address never identifies a legacy member. Only the old session proves ownership.
-        const legacy = await getChatGPTUser()
-        if (!legacy) return fail("Sign in with your original pilot account first.", 403)
-        const member = await db
-          .prepare(
-            "SELECT 1 FROM portfolios, json_each(portfolios.state,'$.people') AS p WHERE json_extract(p.value,'$.account')=? AND coalesce(json_extract(p.value,'$.archived'),0)=0 LIMIT 1",
-          )
-          .bind(legacy.userId)
-          .first()
-        if (!member)
-          return fail(
-            "No existing hotel membership was found. Choose Create account to get started.",
-            403,
-          )
-        uid = legacy.userId
-      }
+      const uid = "member_" + crypto.randomUUID()
       code = recoveryKey()
       const replacement = recoveryDigest(code)
       const [inserted] = await db.batch([

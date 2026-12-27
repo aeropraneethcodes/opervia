@@ -15,7 +15,6 @@ Opervia runs shift handovers, manager escalation and training for a small hotel 
 ## Accounts
 
 - Email addresses serve as usernames. Opervia does not verify mailboxes or send account emails. Never enter an email-provider password. Access to an existing hotel depends on a single-use invitation or a confirmed previous membership.
-- To keep an earlier pilot workspace, select **Need help signing in?** and **Move an earlier pilot account**. Sign in once with the original provider, and set an Opervia email and password. The server retains the member ID and prior records. A matching email alone grants no access.
 - Save the recovery key somewhere private. Resetting a password requires that key, revokes existing sessions and issues a replacement key. The server stores salted scrypt password hashes, hashes of recovery keys and hashes of random session tokens. The key cannot be retrieved later.
 - On a shared computer, leave **Keep me signed in for 30 days** unchecked and sign out after your shift. This mode keeps the session in one tab for up to 12 hours with a 45-minute inactivity limit.
 - On a personal device, select **Keep me signed in for 30 days** during sign-in or registration. Reopening Opervia in the same browser opens the hotel workspace automatically. The session uses a secure, host-only HttpOnly cookie and a matching public label in browser storage. Signing out removes the remembered sign-in. Clearing site data also stops automatic sign-in.
@@ -58,7 +57,7 @@ node tests/integration.mjs
 node node_modules/typescript/bin/tsc --noEmit
 ```
 
-The hosting manifest in .openai/hosting.json names the DB binding. The public copy uses a placeholder project identifier for local development. The deployed project keeps its own identifier. The standard platform build produces the Worker and client assets. The PDF worker in public/ must match the pinned pdfjs-dist legacy build. Font and PDF licenses accompany their local assets.
+The hosting configuration in config/hosting.json names the DB binding. The build produces the Worker and client assets. The PDF worker in public/ must match the pinned pdfjs-dist legacy build. Font and PDF licenses accompany their local assets.
 
 
 ## Pilot protocol

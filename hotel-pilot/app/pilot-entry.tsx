@@ -1,9 +1,9 @@
 "use client"
 import { useEffect, useState, type FormEvent } from "react"
-import { ArrowLeft, ArrowRight, Check, Copy, Eye, EyeOff, KeyRound, Hotel } from "lucide-react"
+import { ArrowLeft, ArrowRight, Check, Copy, Eye, EyeOff, KeyRound } from "lucide-react"
 import { HotelScene } from "./scene"
 import { canRemember, enterAccount, hasSession } from "./access"
-type View = "login" | "register" | "recover" | "migrate" | "help" | "saved"
+type View = "login" | "register" | "recover" | "help" | "saved"
 
 const titles = {
   login: ["Welcome back", "Sign in to your hotel workspace.", "Sign in"],
@@ -17,11 +17,6 @@ const titles = {
     "Use the private recovery key you saved when creating your account.",
     "Reset password",
   ],
-  migrate: [
-    "Move your account",
-    "Keep your original hotel, team and training records. Choose your new Opervia sign-in.",
-    "Save email sign-in",
-  ],
   help: ["Sign-in help", "Choose the option that applies to your account.", ""],
   saved: [
     "Save your key",
@@ -33,12 +28,10 @@ export function PilotEntry({
   initial,
   expired,
   initialView,
-  transfer,
 }: {
   initial: number
   expired: boolean
   initialView: View
-  transfer: string
 }) {
   const [view, setView] = useState<View>(initialView)
   const [error, setError] = useState(expired ? "Your session ended. Please sign in again." : "")
@@ -49,15 +42,11 @@ export function PilotEntry({
   const [email, setEmail] = useState("")
   const [code, setCode] = useState("")
   const [copied, setCopied] = useState(false)
-  const [previous, setPrevious] = useState(false)
   useEffect(() => {
     if ((initialView === "login" || initialView === "register") && !expired && hasSession()) {
       location.replace("/?workspace=1")
       return
     }
-    try {
-      setPrevious(localStorage.getItem("op-live") === "1")
-    } catch {}
   }, [initialView, expired])
   async function changeRemember(checked: boolean) {
     setError("")
@@ -92,11 +81,6 @@ export function PilotEntry({
     setError("")
     try {
       const recovery = await enterAccount({ ...fields, action: view }, remember)
-      if (view === "migrate") {
-        try {
-          localStorage.removeItem("op-live")
-        } catch {}
-      }
       form.reset()
       if (recovery) {
         setCode(recovery)
@@ -110,20 +94,13 @@ export function PilotEntry({
   }
   return (
     <HotelScene initial={initial}>
-      {["recover", "migrate", "help"].includes(view) && (
+      {["recover", "help"].includes(view) && (
         <button className="entry-back" disabled={pending || checking} onClick={() => show("login")}>
           <ArrowLeft size={15} /> Back to sign in
         </button>
       )}
       <h1>{title}</h1>
       <p className="arrival-description">{message}</p>
-      {previous && (view === "login" || view === "register") && (
-        <p className="move-hint">
-          <a href={transfer} target="_top">
-            Move your existing pilot workspace
-          </a>
-        </p>
-      )}
       {view === "help" ? (
         <div className="account-options">
           <button onClick={() => show("recover")}>
@@ -134,14 +111,6 @@ export function PilotEntry({
             </span>
             <ArrowRight />
           </button>
-          <a href={transfer} target="_top">
-            <Hotel />
-            <span>
-              <b>Move an earlier pilot account</b>
-              <small>Confirm your old ChatGPT sign-in once</small>
-            </span>
-            <ArrowRight />
-          </a>
           <p>
             Lost the key? Staff can ask a manager to remove the old membership and send a fresh
             invitation to use with a new account.
@@ -268,7 +237,7 @@ export function PilotEntry({
               </span>
             </label>
           </div>
-          {(view === "register" || view === "migrate") && (
+          {view === "register" && (
             <small>Choose a separate password for Opervia. We’ll give you a recovery key to save.</small>
           )}
           {error && (

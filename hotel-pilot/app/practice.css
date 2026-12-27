@@ -1,0 +1,125 @@
+.practiceModes {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #e5ecf7;
+}
+.practiceModes button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 5px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: #395371;
+}
+.practiceModes button[aria-pressed="true"] {
+  background: white;
+  color: #1d4581;
+  box-shadow: 0 1px 4px #17315918;
+  font-weight: 600;
+}
+.practiceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.practiceMeter {
+  display: flex;
+  gap: 5px;
+}
+.practiceMeter i {
+  height: 5px;
+  border-radius: 5px;
+  flex: 1;
+  background: #dee7f4;
+}
+.practiceMeter i.filled {
+  background: #416eb3;
+}
+.sceneBubble {
+  padding: 15px 17px;
+  background: #e8f0fd;
+  border-left: 3px solid #496ea9;
+  border-radius: 4px 12px 12px 4px;
+}
+.sceneBubble small {
+  font-weight: 600;
+  color: #2d5081;
+  margin-bottom: 5px;
+}
+.sceneBubble p {
+  color: #1d3556;
+}
+.sceneFeedback {
+  background: #f4f7fc;
+  border: 1px solid #d7e2f1;
+  border-radius: 12px;
+  padding: 15px;
+  display: grid;
+  gap: 6px;
+}
+.sceneFeedback ol {
+  margin: 0;
+  padding-left: 22px;
+}
+.workflowList {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.workflowList li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 8px;
+  background: #fff;
+  font-size: 0.93rem;
+}
+.workflowList li[draggable="true"] {
+  cursor: grab;
+}
+.workflowList li > svg {
+  color: #5d7190;
+  flex: none;
+}
+.stepNumber {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  background: #e8f0fc;
+  color: #264e85;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.moveButtons {
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+.moveButtons .icon {
+  width: 29px;
+  height: 36px;
+}
+@media (max-width: 420px) {
+  .practiceModes button {
+    font-size: 0.78rem;
+    gap: 4px;
+  }
+  .workflowList li {
+    gap: 5px;
+  }
+  .moveButtons .icon {
+    width: 25px;
+  }
+}

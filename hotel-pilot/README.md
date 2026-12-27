@@ -1,0 +1,66 @@
+# Opervia Manager
+
+Opervia runs shift handovers, manager escalation and training for a small hotel portfolio. The four sample hotels, their procedures, portraits and performance records are fictional. Sample activity stays in browser storage. Never enter guest identifiers, financial data or credentials.
+
+## First run
+
+- Open the landing page and choose **Explore demo**. Pick **Employee** to practice with Alex, then switch to **Owner** and open **Approvals**. A passed exercise needs a separate observation on shift. A follow-up opens seven days after sign-off.
+- To start a pilot, choose **Create account** on the landing page. Enter your email and a new Opervia password, then save the private recovery key. Signed-in users can create one portfolio or redeem an invitation. No sample data is imported. The first creator is the portfolio owner.
+- Add a procedure in **Knowledge base**. Review the extracted text, property, department and title before publishing. Approval replaces an earlier version with the same title at the same property. Withdrawn versions stop appearing in staff answers. PDF imports require selectable text. Only the text and file name are saved.
+- Add teammates from **Team**. An invitation code can be used once within seven days. Teammates use their own Opervia sign-in and select Join a team. Share codes privately.
+- A full onboarding path includes four practice exercises and the returning path includes two. These are generic coaching examples. Review them against local rules before use. The 12 starter scenarios are in lib/cases.ts.
+- Use the refresh control for other team members’ changes. Reports and replies remain inside the workspace. There is no SMS, emergency dispatch, guest messaging, booking or property management system integration.
+- Live actions are automatically recorded in a separate pilot_events table. **Reports** shows activity totals and exports pseudonymous event CSVs. Use **Log observation** for timed, comparable tasks and export the observation CSV separately. Sample data is only a demonstration. Compare like tasks under similar conditions before drawing conclusions.
+
+## Accounts
+
+- Email addresses serve as usernames. Opervia does not verify mailboxes or send account emails. Never enter an email-provider password. Access to an existing hotel depends on a single-use invitation or a confirmed previous membership.
+- To keep an earlier pilot workspace, select **Need help signing in?** and **Move an earlier pilot account**. Sign in once with the original provider, and set an Opervia email and password. The server retains the member ID and prior records. A matching email alone grants no access.
+- Save the recovery key somewhere private. Resetting a password requires that key, revokes existing sessions and issues a replacement key. The server stores salted scrypt password hashes, hashes of recovery keys and hashes of random session tokens. The key cannot be retrieved later.
+- On a shared computer, leave **Keep me signed in for 30 days** unchecked and sign out after your shift. This mode keeps the session in one tab for up to 12 hours with a 45-minute inactivity limit.
+- On a personal device, select **Keep me signed in for 30 days** during sign-in or registration. Reopening Opervia in the same browser opens the hotel workspace automatically. The session uses a secure, host-only HttpOnly cookie and a matching public label in browser storage. Signing out removes the remembered sign-in. Clearing site data also stops automatic sign-in.
+- The hotel database retains submitted actions and assigned training progress across logins. Unsubmitted form text and free practice are separate. Demo activity stays in that browser. The database, session credentials and hotel records are excluded from the source repository.
+- The overview light follows Eastern Time. Use the sun or moon to preview a different scene in this tab. The hotel photographs are illustrative.
+
+## Application
+
+- The app uses React and a Vinext Worker. The server checks the Opervia session, permissions and membership for every action. Roles include portfolio owner, property manager, department supervisor and employee.
+- The signed-in API is app/api/operations/route.ts. Drizzle stores each portfolio as a versioned record in the DB binding. Writes compare revisions and reject stale updates. There is a 1.7 MB portfolio limit. The most recent 400 queries and 400 activity entries are kept per portfolio. This is a small pilot architecture. Move to per-entity records, establish backups and set a retention policy before larger deployments.
+- Ask Opervia uses property-scoped search, exact approved excerpts and built-in tools. Examples include “Who is overdue for training?”, “What should I teach Alex Rivera?”, “Show the last handover” and “Create a lesson about early check-in.” Treat search results as references. The system cannot verify a hotel rule outside the approved text.
+- The optional Claude passage selector is disabled unless both ANTHROPIC_API_KEY and ANTHROPIC_MODEL are configured as server environment values. Enabling it sends a question and up to five candidate excerpts to Anthropic for ranking. Check your data handling rules first. No key belongs in source or a browser. The selector cannot generate policy answers or write records. The demo always uses built-in search.
+- Operations, due dates and report times use Eastern Time. An active shift is required to add a checklist item. Shift leaders can review and close issues. Managers can draft a practice exercise from a resolved report. A human reviews the choices before publishing.
+
+## Run a local copy
+
+Use Node 24 and run these commands from the directory containing this README. Local test data belongs to the local database. Never copy a real hotel's database into the repository.
+
+```sh
+npm ci
+npm run build
+# Apply migrations once to an empty local database. On an existing one, run only pending files.
+for migration in drizzle/*.sql
+do
+  node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file "$migration" || break
+done
+npm run dev
+```
+
+Open the local URL printed by the development server. Use localhost or HTTPS for persistent sign-in. The cloud pilot is deployed separately. Updating this source copy on GitHub does not change the live app or its records.
+
+## Validation
+
+Use Node 24 for the local test suite. The integration harness runs an in-memory SQLite database with test identities. It exercises the same API route as the deployed app.
+
+```sh
+node --import tsx --test tests/*.test.mjs
+node tests/accounts.mjs
+node tests/integration.mjs
+node node_modules/typescript/bin/tsc --noEmit
+```
+
+The hosting manifest in .openai/hosting.json names the DB binding. The public copy uses a placeholder project identifier for local development. The deployed project keeps its own identifier. The standard platform build produces the Worker and client assets. The PDF worker in public/ must match the pinned pdfjs-dist legacy build. Font and PDF licenses accompany their local assets.
+
+
+## Pilot protocol
+
+Choose a property, one repeatable task and a consistent success rubric. Record baseline and Opervia observations with comparable staff experience and conditions. Log minutes, assists and first independent response accuracy. Capture sample size and dates, report missing data, and avoid claiming causation from a small uncontrolled pilot. Activity counts describe usage, and assignment scores alone do not establish on-shift independence. Avoid guest information. CSV participant IDs are pseudonymous and should be treated as internal data.

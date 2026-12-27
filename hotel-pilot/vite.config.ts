@@ -5,8 +5,8 @@ import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
 import { connectorPreview } from "./scripts/vite/connector-preview-plugin.mjs";
 
-const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
-  "00000000-0000-4000-8000-000000000000";
+const OPERVIA_DATABASE_ID =
+  "e086d2ac-8bc1-4e94-bec7-d105faf26d7f";
 
 const { d1, r2 } = hostingConfig as { d1?: string | null; r2?: string | null };
 
@@ -15,6 +15,7 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
 
 const localBindingConfig = {
+  name: "opervia",
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
   d1_databases: d1
@@ -22,7 +23,7 @@ const localBindingConfig = {
         {
           binding: d1,
           database_name: "opervia-d1",
-          database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          database_id: OPERVIA_DATABASE_ID,
         },
       ]
     : [],

@@ -1140,8 +1140,8 @@
 
 /* Keep the sign-in introduction compact on desktop and mobile. */
 .arrival .access-card .login-title {
-  font-size: clamp(34px, 3.9vw, 62px);
+  font-size: clamp(32px, 3vw, 40px);
 }
 .arrival .access-card .login-description {
-  font-size: clamp(15px, 1.4vw, 21px);
+  font-size: 16px;
 }

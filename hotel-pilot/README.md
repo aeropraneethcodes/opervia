@@ -20,7 +20,7 @@ Opervia runs shift handovers, manager escalation and training for a small hotel 
 - On a shared computer, leave **Keep me signed in for 30 days** unchecked and sign out after your shift. This mode keeps the session in one tab for up to 12 hours with a 45-minute inactivity limit.
 - On a personal device, select **Keep me signed in for 30 days** during sign-in or registration. Reopening Opervia in the same browser opens the hotel workspace automatically. The session uses a secure, host-only HttpOnly cookie and a matching public label in browser storage. Signing out removes the remembered sign-in. Clearing site data also stops automatic sign-in.
 - The hotel database retains submitted actions and assigned training progress across logins. Unsubmitted form text and free practice are separate. Demo activity stays in that browser. The database, session credentials and hotel records are excluded from the source repository.
-- The overview light follows Eastern Time. Use the sun or moon to preview a different scene in this tab. The hotel photographs are illustrative.
+- The overview light follows Eastern Time. Use the sun or moon to preview the day or evening palette in this tab. Entry and overview branding use the shared Opervia logo.
 
 ## Application
 

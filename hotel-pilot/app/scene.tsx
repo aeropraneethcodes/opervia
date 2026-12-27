@@ -58,7 +58,7 @@ export function HotelScene({
   const clock = time(now).split(/\s+/)
   return (
     <div className="arrival" data-light={theme.light}>
-      <div className="landscape" aria-hidden="true" />
+      <div className="arrival-backdrop" aria-hidden="true" />
       <header className="arrival-head">
         <a className="wordmark" href="/">
           <Mark />
@@ -79,13 +79,20 @@ export function HotelScene({
       </header>
       <main className="arrival-body">
         <section className="access-card">{children}</section>
-        <div className="lobby-clock">
-          <div>{date}</div>
-          <time>
-            {clock[0]}
-            <span>{clock[1]}</span>
-          </time>
-          <div className="local-time">Eastern Time</div>
+        <div className="arrival-brand">
+          <img src="/opervia-brand.svg" alt="" className="brand-art" />
+          <div className="brand-caption">
+            <strong>Opervia</strong>
+            <span>Hotel operations workspace</span>
+          </div>
+          <div className="lobby-clock">
+            <div>{date}</div>
+            <time>
+              {clock[0]}
+              <span>{clock[1]}</span>
+            </time>
+            <div className="local-time">Eastern Time</div>
+          </div>
         </div>
       </main>
     </div>

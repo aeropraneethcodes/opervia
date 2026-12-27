@@ -1,6 +1,5 @@
-/* Hotel photography and light are shared between check-in and the shift overview. */
+/* Day and evening colors for the Opervia workspace. */
 [data-light="day"] {
-  --photo: url("/day.webp");
   --frost: linear-gradient(130deg, rgba(255, 255, 255, 0.91), rgba(241, 246, 254, 0.79));
   --ice-line: #ffffffc9;
   --scene-ink: #102442;
@@ -14,7 +13,6 @@
   --glass-hover: #ffffff85;
 }
 [data-light="dusk"] {
-  --photo: url("/dusk.webp");
   --frost: linear-gradient(125deg, rgba(22, 35, 55, 0.81), rgba(23, 36, 51, 0.66));
   --ice-line: #ffffff38;
   --scene-ink: #fffdf6;
@@ -37,16 +35,6 @@
   background: #18283b;
   --edge: clamp(24px, 5.55vw, 112px);
   color: white;
-}
-.landscape {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(180deg, #08172952, transparent 28%, transparent 64%, #08152290), var(--photo);
-  background-size: cover;
-  background-position: center 50%;
-  background-repeat: no-repeat;
 }
 .arrival-head {
   position: relative;
@@ -481,11 +469,6 @@
     align-self: start;
     font-size: 13px;
   }
-  .landscape {
-    background-position: 60% 50%;
-    background-image:
-      linear-gradient(180deg, #0e1a2c5c, transparent 20%, #0716298a 40%, #08152280), var(--photo);
-  }
   .entry-change {
     margin-top: 16px;
   }
@@ -531,7 +514,7 @@
   padding: 24px 32px;
   color: white;
   background-color: #1d3457;
-  background-image: var(--photo);
+  background-image: none;
   background-size: cover;
   background-position: center 42%;
   gap: 10px;
@@ -812,4 +795,134 @@
   font-weight: 540;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Opervia identity across the entry screen and workspace overview. */
+.arrival {
+  background: #101e35;
+  color: #f4f6fc;
+}
+.arrival[data-light="day"] {
+  background: #edf2fa;
+  color: #172d4e;
+}
+.arrival-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 88% 12%, #42629375, transparent 45%),
+    linear-gradient(135deg, #101e35, #1b3152);
+}
+.arrival[data-light="day"] .arrival-backdrop {
+  background:
+    radial-gradient(ellipse at 88% 12%, #d5e3f9, transparent 48%),
+    linear-gradient(135deg, #f5f7fc, #e7eef9);
+}
+.arrival[data-light="day"] {
+  --frost: #ffffff;
+  --ice-line: #d6e0ee;
+  --scene-shadow: #243b601c;
+}
+.arrival[data-light="dusk"] {
+  --frost: #1b2c47;
+  --ice-line: #3a506e;
+}
+.arrival[data-light="day"] .visit,
+.arrival[data-light="day"] .light-switch {
+  color: #203b61;
+  background: #ffffffb0;
+  border-color: #c8d6e9;
+  text-shadow: none;
+}
+.arrival .wordmark {
+  text-shadow: none;
+}
+.arrival-body {
+  gap: clamp(32px, 6vw, 110px);
+  justify-content: center;
+}
+.arrival-brand {
+  width: min(46vw, 550px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.brand-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.brand-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brand-caption strong {
+  font: 500 32px/1.2 var(--serif);
+  letter-spacing: -.04em;
+}
+.brand-caption span {
+  font-size: 15px;
+  opacity: .8;
+}
+.arrival-brand .lobby-clock {
+  margin: 0;
+  color: inherit;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.arrival-brand .lobby-clock time {
+  font: inherit;
+  display: inline;
+}
+.arrival-brand .local-time {
+  font-size: 12px;
+}
+.shift-view,
+.shift-view[data-light="day"] {
+  background-color: #162c4b;
+  background-image: url("/opervia-mark.svg"), linear-gradient(120deg, #14243e, #274775);
+  background-repeat: no-repeat;
+  background-size: clamp(145px, 23vw, 340px), cover;
+  background-position: 88% 44%, center;
+}
+.shift-view::before,
+.shift-view[data-light="day"]::before {
+  background: linear-gradient(90deg, #14243ef2, #14243e70 54%, transparent);
+}
+@media (max-width: 760px) {
+  .arrival-body {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+  .arrival-brand {
+    width: min(100%, 440px);
+    flex-direction: row;
+    gap: 12px;
+    text-align: left;
+    align-items: center;
+  }
+  .brand-art {
+    width: 76px;
+    height: 62px;
+    border-radius: 12px;
+  }
+  .brand-caption strong { font-size: 24px; }
+  .brand-caption span { font-size: 13px; }
+  .arrival-brand .lobby-clock { display: none; }
+  .shift-view, .shift-view[data-light="day"] {
+    background-size: 115px, cover;
+    background-position: 96% 12%, center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .access-card { animation: none; }
 }

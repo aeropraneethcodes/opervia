@@ -99,8 +99,8 @@ export function PilotEntry({
           <ArrowLeft size={15} /> Back to sign in
         </button>
       )}
-      <h1 className={view === "login" ? "login-title" : undefined}>{title}</h1>
-      <p className={view === "login" ? "arrival-description login-description" : "arrival-description"}>{message}</p>
+      <h1 className={(view === "login" || view === "register") ? "login-title" : undefined}>{title}</h1>
+      <p className={(view === "login" || view === "register") ? "arrival-description login-description" : "arrival-description"}>{message}</p>
       {view === "help" ? (
         <div className="account-options">
           <button onClick={() => show("recover")}>

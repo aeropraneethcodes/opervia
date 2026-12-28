@@ -58,6 +58,7 @@ export function HotelScene({ initial, children, inside = false }: {
       <header className="arrival-head">
         <a className="wordmark" href="/" aria-label="Stayline home"><Mark /><span>Stayline</span></a>
         <div className="arrival-links">
+          {!inside && <a className="visit" href="/about">About Stayline</a>}
           <Lighting {...theme} />
           {inside && <button className="visit" onClick={() => void signOut()}>Sign out <LogOut size={16} /></button>}
         </div>

@@ -38,7 +38,7 @@ import {
 } from "@/lib/model"
 import { demo } from "@/lib/demo"
 import { apply, type Info } from "@/lib/actions"
-import { Context, Avatar, Mark, Sun, attention, type Modal, type Ctx } from "./ui"
+import { Context, Avatar, Mark, Sun, Photo, attention, type Modal, type Ctx } from "./ui"
 import { memberFetch, requireSession, watchSignOut } from "./access"
 import { HotelScene } from "./scene"
 import { Overview, Pages } from "./pages"
@@ -446,7 +446,7 @@ export default function Workspace({
                       : all.hotels
                     ).map((h) => (
                       <button key={h.id} onClick={() => scope(h.id)}>
-                        <Hotel size={17} />
+                        {h.id ? <Photo h={h} /> : <Hotel size={17} />}
                         {h.name}
                         {(filter || u.hotel) === h.id && <Check size={17} />}
                       </button>

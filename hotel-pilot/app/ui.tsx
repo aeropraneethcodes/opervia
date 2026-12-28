@@ -1,7 +1,6 @@
 "use client"
 import { createContext, useContext, useRef, useEffect, type ReactNode } from "react"
 import {
-  Building2,
   X,
   Check,
   Clock,
@@ -26,6 +25,7 @@ import {
   DAY,
 } from "@/lib/model"
 import type { Info } from "@/lib/actions"
+import { propertyMark } from "@/lib/property-mark"
 export type Modal = { kind: string; id?: string; hotel?: string; text?: string; extra?: string }
 export type Ctx = {
   s: State
@@ -113,21 +113,11 @@ export function Avatar({ p, size = 38 }: { p?: Person; size?: number }) {
     </span>
   )
 }
-export function Photo({ h }: { h: Hotel }) {
-  const i = h.photo
+export function Photo({ h }: { h: Pick<Hotel, "name"> }) {
+  const mark = propertyMark(h.name)
   return (
-    <span
-      className="photo"
-      style={
-        i !== undefined
-          ? {
-              backgroundImage: "url(/hotels.webp)",
-              backgroundPosition: (i % 2) * 100 + "% " + Math.floor(i / 2) * 100 + "%",
-            }
-          : {}
-      }
-    >
-      {i === undefined && <Building2 />}
+    <span className="property-mark" style={{ backgroundColor: mark.color }} aria-hidden="true">
+      {mark.text}
     </span>
   )
 }

@@ -1046,10 +1046,10 @@
 .arrival .arrival-backdrop,
 .arrival[data-light="day"] .arrival-backdrop {
   background: linear-gradient(90deg, #13243b24, transparent 70%),
-    linear-gradient(0deg, #101c3260, transparent 30%), url("/day.webp") center center / cover no-repeat;
+    linear-gradient(0deg, #101c3260, transparent 30%), url("/arrival-day.svg") center center / cover no-repeat;
 }
 .arrival[data-light="dusk"] .arrival-backdrop {
-  background: linear-gradient(0deg, #101c3260, transparent 35%), url("/dusk.webp") center center / cover no-repeat;
+  background: linear-gradient(0deg, #101c3260, transparent 35%), url("/arrival-dusk.svg") center center / cover no-repeat;
 }
 .arrival[data-light="day"] {
   --frost: linear-gradient(145deg, #f3f8ffed, #eeeff1e6);
@@ -1174,4 +1174,11 @@
 }
 .arrival .access-card:has(.login-title) .entry-change {
   margin-top: 18px;
+}
+
+.property-mark {
+  display: inline-grid; place-items: center; flex: 0 0 42px;
+  width: 42px; height: 42px; border-radius: 12px; color: #fff;
+  font: 650 17px/1 system-ui, sans-serif; letter-spacing: -.04em;
+  box-shadow: inset 0 0 0 1px #ffffff30;
 }

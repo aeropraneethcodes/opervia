@@ -210,7 +210,7 @@ function People() {
       <ModalShell title={id ? "Edit property" : "Add property"}>
         <Form
           submit={id ? "Save property" : "Add property"}
-          onSave={(d) => send({ ...d, type: "hotel", id }, id ? "Property updated" : "Property added")}
+          onSave={(d) => send({ ...d, type: "hotel", id }, id ? "Property updated" : String(d.name).trim() + " added. Open Team to invite staff.")}
         >
           <Field name="name" label="Property name" max={60} value={id ? prop.name : ""} focus />
           <Field

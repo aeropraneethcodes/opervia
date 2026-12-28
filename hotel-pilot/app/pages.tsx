@@ -40,7 +40,6 @@ import {
 } from "@/lib/model"
 import {
   useApp,
-  Sun,
   Photo,
   Avatar,
   Heading,
@@ -125,7 +124,7 @@ export function Overview() {
               </button>
             )}
             <button onClick={() => go("Ask Stayline")}>
-              <Sun size={16} /> Ask the guide
+              <AssistantMark /> Ask Pip
             </button>
           </div>
         </div>
@@ -620,7 +619,7 @@ function Query({ q, onAsk, busy, latest }: { q: Ask; onAsk: (question: string) =
       <div className="reply">
         <AssistantMark />
         <div className="grow stack">
-          <div className="guide-speaker"><b>Stayline Guide</b><span>{q.source ? "Approved procedure" : ["reportdraft", "swapdraft"].includes(q.intent) ? "Review before sending" : "Workspace guidance"}</span></div>
+          <div className="guide-speaker"><b>Pip</b><span>{q.source ? "Approved procedure" : ["reportdraft", "swapdraft"].includes(q.intent) ? "Review before sending" : "Workspace guidance"}</span></div>
           <p className="pre">{q.answer}</p>
           {doc && (
             <button
@@ -778,8 +777,8 @@ function Assistant() {
   return (
     <div className="stack chat">
       <Heading
-        title="Stayline Guide"
-        sub="Find approved answers, review a handover or plan the next training step."
+        title="Ask Pip"
+        sub="A little help with procedures, handovers and training."
       >
         {history.length > 0 && (
           <button
@@ -809,7 +808,7 @@ function Assistant() {
           {!history.length && !searching ? (
             <div className="chatEmpty">
               <AssistantMark />
-              <h2>What can I help with?</h2>
+              <h2>How can I help?</h2>
               <p className="guide-intro">Ask about a hotel procedure, a shift handover or a training assignment. I’ll check the records you can access.</p>
               <div className="suggestions">
                 {suggestions.map((v) => (
@@ -843,7 +842,7 @@ function Assistant() {
               onChange={(e) => text(e.target.value)}
               maxLength={640}
               rows={2}
-              placeholder="Ask about a policy, shift or training…"
+              placeholder="Ask Pip about a policy, shift or training…"
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                   e.preventDefault()

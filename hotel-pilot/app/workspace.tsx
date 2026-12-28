@@ -41,6 +41,7 @@ import { apply, type Info } from "@/lib/actions"
 import { Context, Avatar, Mark, Sun, Photo, attention, type Modal, type Ctx } from "./ui"
 import { memberFetch, requireSession, watchSignOut } from "./access"
 import { HotelScene } from "./scene"
+import { AssistantMark } from "./assistant-mark"
 import { Overview, Pages } from "./pages"
 import { Dialogs } from "./dialogs"
 const localKey = "opervia.v4"
@@ -376,13 +377,13 @@ export default function Workspace({
                     return (
                       <button
                         key={p}
-                        title={p === "Ask Stayline" ? "Stayline Guide" : p}
-                        aria-label={p === "Ask Stayline" ? "Stayline Guide" : p}
+                        title={p === "Ask Stayline" ? "Ask Pip" : p}
+                        aria-label={p === "Ask Stayline" ? "Ask Pip" : p}
                         aria-current={p === page ? "page" : undefined}
                         onClick={() => go(p)}
                       >
-                        <Icon size={19} />
-                        <span>{p === "Ask Stayline" ? "Stayline Guide" : p}</span>
+                        {p === "Ask Stayline" ? <AssistantMark /> : <Icon size={19} />}
+                        <span>{p === "Ask Stayline" ? "Ask Pip" : p}</span>
                         {!!n && <em>{n}</em>}
                       </button>
                     )

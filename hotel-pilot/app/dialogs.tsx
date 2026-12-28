@@ -137,7 +137,7 @@ function Find() {
       "Knowledge base",
       ...(lead ? ["Team", "Approvals"] : []),
       ...(manage ? ["Reports", "Properties"] : []),
-    ].map((title) => ({ title, sub: "Workspace", fn: () => go(title) })),
+    ].map((title) => ({ title: title === "Ask Stayline" ? "Ask Pip" : title, sub: "Workspace", fn: () => go(title) })),
     ...s.hotels.map((h) => ({ title: h.name, sub: h.city, fn: () => open("property", h.id, h.id) })),
     ...s.people
       .filter((p) => p.hotel)
@@ -249,7 +249,7 @@ function People() {
             View overview
           </button>
           <button className="btn" onClick={() => go("Ask Stayline", h)}>
-            Ask Stayline
+            Ask Pip
           </button>
           {u.access === "Owner" && (
             <button className="btn" onClick={() => open("hotel", h, h)}>

@@ -218,7 +218,7 @@ nav button > svg,
 .navBase button > svg {
   color: #c5d5ed;
 }
-nav button:nth-child(3)[aria-label="Ask Stayline"] > svg {
+nav button[aria-label="Ask Pip"] > svg {
   color: #e4d49f;
 }
 nav button:hover,
@@ -2011,4 +2011,28 @@ body:has(dialog[open]) {
 }
 @media (prefers-reduced-motion: reduce) {
   .cube-signal { animation: none; opacity: 1; }
+}
+
+/* Pip stays recognizable at navigation and quick-action sizes. */
+nav button .assistant-mark,
+.quick-links button .assistant-mark {
+  display: inline-flex;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+nav button .assistant-mark svg,
+.quick-links button .assistant-mark svg { width: 100%; height: 100%; }
+.quick-links button, .quick-stats button, nav button, .home .row {
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.quick-links button:focus-visible, nav button:focus-visible, .home .row:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-links button, .quick-stats button, nav button, .home .row { transition: none; }
 }

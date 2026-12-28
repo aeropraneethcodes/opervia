@@ -25,3 +25,6 @@
 @media (max-width: 480px) { .person { flex-direction: column; } .initials { flex-basis: auto; width: 56px; height: 56px; } }
 
 .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px; }
+
+.nav { display: flex; align-items: center; gap: clamp(12px, 3vw, 28px); }
+#team { scroll-margin-top: 20px; }

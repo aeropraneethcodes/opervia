@@ -20,7 +20,7 @@ export default function AboutStayline() {
     <main className={styles.page}>
       <header className={styles.header}>
         <a className={styles.brand} href="/about"><img src="/favicon.svg" alt="" width="38" height="38" /> Stayline</a>
-        <a className={styles.link} href="/">Sign in</a>
+        <nav className={styles.nav} aria-label="About navigation"><a className={styles.link} href="#team">Meet the team</a><a className={styles.link} href="/">Sign in</a></nav>
       </header>
       <section className={styles.hero}>
         <p className={styles.eyebrow}>For hotel teams</p>
@@ -28,12 +28,7 @@ export default function AboutStayline() {
         <p className={styles.lead}>Stayline gives hotel teams one place to find procedures, practice skills and hand work over to the next shift.</p>
         <a className={styles.button} href="/">Open Stayline</a>
       </section>
-      <section className={styles.features} aria-label="Stayline features">
-        <article><h2>Staff training</h2><p>Assign practice and review progress so managers can see where employees need coaching.</p></article>
-        <article><h2>Hotel procedures</h2><p>Keep approved guidance close at hand for front desk, housekeeping and shift leads.</p></article>
-        <article><h2>Shift handovers</h2><p>Give incoming teams a clear record of updates and work that needs attention.</p></article>
-      </section>
-      <section className={styles.team} aria-labelledby="developer-heading">
+      <section className={styles.team} id="team" aria-labelledby="developer-heading">
         <div className={styles.teamIntro}>
           <p className={styles.eyebrow}>Behind Stayline</p>
           <h2 id="developer-heading">Meet the team</h2>
@@ -56,6 +51,11 @@ export default function AboutStayline() {
           </div>
         </article>
         </div>
+      </section>
+      <section className={styles.features} aria-label="Stayline features">
+        <article><h2>Staff training</h2><p>Assign practice and review progress so managers can see where employees need coaching.</p></article>
+        <article><h2>Hotel procedures</h2><p>Keep approved guidance close at hand for front desk, housekeeping and shift leads.</p></article>
+        <article><h2>Shift handovers</h2><p>Give incoming teams a clear record of updates and work that needs attention.</p></article>
       </section>
       <footer className={styles.footer}>Stayline · Hotel operations workspace</footer>
     </main>

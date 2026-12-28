@@ -36,6 +36,8 @@ export async function answer(
     intent: "unknown",
   }
   const reply = (intent: string, answer: string) => ({ ...item, intent, answer })
+  if (/^(hi|hello|hey|howdy|good morning|good afternoon|good evening)( there)?[\s!.,?]*$/i.test(q.trim()))
+    return reply("greeting", "Hi! I can look up " + hotelName + "’s approved procedures, shift handovers, and training records. What would you like to check?")
   if (
     /\b(briefing|overview|prioriti\w*|summary|attention|focus|first today|what should i do next|start my day|start my shift)\b/.test(
       what,
@@ -256,11 +258,12 @@ export async function answer(
         hotelName +
         ". Review the details and urgency before sending.",
     )
-  const hits = lookup(policyState(view, u, hotel), q)
+  const searchQuestion = q.replace(/^(hi|hello|hey|howdy|good morning|good afternoon|good evening)[,!.\s]+/i, "").trim() || q
+  const hits = lookup(policyState(view, u, hotel), searchQuestion)
   let pick = 0
   if (choose && hits.length) {
     try {
-      const idx = await choose(q, hits)
+      const idx = await choose(searchQuestion, hits)
       if (idx !== null && Number.isInteger(idx) && idx >= -1 && idx < hits.length) {
         pick = idx
         item.provider = "Claude"

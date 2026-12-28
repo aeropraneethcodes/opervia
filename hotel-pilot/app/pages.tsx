@@ -1,5 +1,6 @@
 "use client"
 import { PilotInsights } from "./pilot-insights"
+import { AssistantMark } from "./assistant-mark"
 import { easternHour, Lighting, useLight } from "./scene"
 import { useState, useRef, useEffect } from "react"
 import {
@@ -620,7 +621,7 @@ function Query({ q }: { q: Ask }) {
     <div className="chatPair">
       <div className="question">{q.question}</div>
       <div className="reply">
-        <Sun size={22} />
+        <AssistantMark />
         <div className="grow stack">
           <b>Stayline</b>
           <p className="pre">{q.answer}</p>
@@ -731,6 +732,7 @@ function Assistant() {
   const { s, u, home, open, send, busy, enhanced, tab } = useApp()
   const [h, set] = useState(s.hotels.find((a) => a.id === tab)?.id || home),
     [q, text] = useState("")
+  const [searching, setSearching] = useState(false)
   const history = s.queries
     .filter((x) => x.hotel === h)
     .slice(0, 20)
@@ -739,11 +741,16 @@ function Assistant() {
   useEffect(() => {
     const box = tail.current?.parentElement
     if (box && history.length) box.scrollTop = box.scrollHeight
-  }, [history.at(-1)?.id, h])
+  }, [history.at(-1)?.id, h, searching])
   const ask = async (question: string) => {
     if (!question.trim() || busy) return
-    const result = await send({ type: "ask", hotel: h, question })
-    if (result) text("")
+    setSearching(true)
+    try {
+      const result = await send({ type: "ask", hotel: h, question })
+      if (result) text((current) => current === question ? "" : current)
+    } finally {
+      setSearching(false)
+    }
   }
   const trainee = s.people.find((p) => p.hotel === h && p.access === "Employee")
   const suggestions = [
@@ -787,9 +794,9 @@ function Assistant() {
       </Heading>
       <section className="panel chatbox">
         <div className="messages">
-          {!history.length ? (
+          {!history.length && !searching ? (
             <div className="chatEmpty">
-              <Sun size={37} />
+              <AssistantMark />
               <h2>What’s happening on shift?</h2>
               <div className="suggestions">
                 {suggestions.map((v) => (
@@ -801,6 +808,12 @@ function Assistant() {
             </div>
           ) : (
             history.map((a) => <Query key={a.id} q={a} />)
+          )}
+          {searching && (
+            <div className="assistant-pending" role="status">
+              <AssistantMark active />
+              <span>Checking your property’s records<span className="search-dots" aria-hidden="true">…</span></span>
+            </div>
           )}
           <div ref={tail} />
         </div>
@@ -830,7 +843,7 @@ function Assistant() {
             </button>
           </form>
           <small>
-            {enhanced ? "Claude can rank relevant policy excerpts. " : "Property search is active. "}
+            {enhanced ? "Approved procedure search is active. " : "Searches approved procedures and workspace records. "}
             Leave out guest names, payment details and contact information.
           </small>
         </div>

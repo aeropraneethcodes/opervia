@@ -106,3 +106,13 @@ test("Staff see same-department handovers only and no private shift notes", () =
     ),
   )
 })
+
+test("Greetings respond locally without a provider and do not swallow questions", async () => {
+  for (const greeting of ["hi", "Hello!", "Good morning", "good evening"]) {
+    const result = await ask(greeting)
+    assert.equal(result.intent, "greeting")
+    assert.match(result.answer, /approved procedures/)
+    assert.equal(result.provider, undefined)
+  }
+  assert.equal((await ask("Hi, what is checkout time?")).intent, "policy")
+})

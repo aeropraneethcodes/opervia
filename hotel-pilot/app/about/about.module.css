@@ -23,3 +23,5 @@
 .person p { color: #30445d; line-height: 1.6; margin: 8px 0 0; }
 .person .role { font-size: .85rem; font-weight: 700; letter-spacing: .04em; margin: 4px 0 10px; }
 @media (max-width: 480px) { .person { flex-direction: column; } .initials { flex-basis: auto; width: 56px; height: 56px; } }
+
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px; }

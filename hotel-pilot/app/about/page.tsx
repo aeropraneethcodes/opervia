@@ -36,8 +36,9 @@ export default function AboutStayline() {
       <section className={styles.team} aria-labelledby="developer-heading">
         <div className={styles.teamIntro}>
           <p className={styles.eyebrow}>Behind Stayline</p>
-          <h2 id="developer-heading">Meet the developer</h2>
+          <h2 id="developer-heading">Meet the team</h2>
         </div>
+        <div className={styles.people}>
         <article className={styles.person}>
           <div className={styles.initials} aria-hidden="true">PA</div>
           <div>
@@ -46,6 +47,15 @@ export default function AboutStayline() {
             <p>Praneeth is a student developer with an interest in engineering and entrepreneurship. He is building Stayline to help hotel teams make staff training, procedures and shift handovers easier to manage.</p>
           </div>
         </article>
+        <article className={styles.person}>
+          <div className={styles.initials} aria-hidden="true">AD</div>
+          <div>
+            <h3>Anay Desai</h3>
+            <p className={styles.role}>Stayline team</p>
+            <p>Anay is interested in hospitality and entrepreneurship, particularly how hotel teams run their day-to-day operations and how new tools can support them.</p>
+          </div>
+        </article>
+        </div>
       </section>
       <footer className={styles.footer}>Stayline · Hotel operations workspace</footer>
     </main>

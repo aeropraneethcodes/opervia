@@ -10,6 +10,8 @@ const schema = [
   "CREATE TABLE IF NOT EXISTS opervia_accounts (user_id TEXT PRIMARY KEY NOT NULL, email TEXT NOT NULL, verifier TEXT NOT NULL, recovery TEXT NOT NULL, created INTEGER NOT NULL)",
   "CREATE UNIQUE INDEX IF NOT EXISTS opervia_accounts_email_unique ON opervia_accounts(email)",
   "CREATE TABLE IF NOT EXISTS opervia_attempts (scope TEXT PRIMARY KEY NOT NULL, since INTEGER NOT NULL, requests INTEGER NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS opervia_password_resets (digest TEXT PRIMARY KEY NOT NULL, user_id TEXT NOT NULL REFERENCES opervia_accounts(user_id) ON DELETE CASCADE, expires INTEGER NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS opervia_password_resets_expiry ON opervia_password_resets(expires)",
   "CREATE TABLE IF NOT EXISTS opervia_sessions (digest TEXT PRIMARY KEY NOT NULL, user_id TEXT NOT NULL REFERENCES opervia_accounts(user_id) ON DELETE CASCADE, issued INTEGER NOT NULL, active INTEGER NOT NULL, remembered INTEGER DEFAULT 0 NOT NULL)",
 ]
 

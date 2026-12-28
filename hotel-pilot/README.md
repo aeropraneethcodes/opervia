@@ -5,7 +5,7 @@ Stayline runs shift handovers, manager escalation and training for a small hotel
 ## First run
 
 - Open the landing page and choose **Explore demo**. Pick **Employee** to practice with Alex, then switch to **Owner** and open **Approvals**. A passed exercise needs a separate observation on shift. A follow-up opens seven days after sign-off.
-- To start a pilot, choose **Create account** on the landing page. Enter your email and a new Stayline password, then save the private recovery key. Signed-in users can create one portfolio or redeem an invitation. No sample data is imported. The first creator is the portfolio owner.
+- To start a pilot, choose **Create account** on the landing page. Enter your email and a new Stayline password, and continue to the workspace. Signed-in users can create one portfolio or redeem an invitation. No sample data is imported. The first creator is the portfolio owner.
 - Add a procedure in **Knowledge base**. Review the extracted text, property, department and title before publishing. Approval replaces an earlier version with the same title at the same property. Withdrawn versions stop appearing in staff answers. PDF imports require selectable text. Only the text and file name are saved.
 - Add teammates from **Team**. An invitation code can be used once within seven days. Teammates use their own Stayline sign-in and select Join a team. Share codes privately.
 - A full onboarding path includes four practice exercises and the returning path includes two. These are generic coaching examples. Review them against local rules before use. The 12 starter scenarios are in lib/cases.ts.
@@ -14,8 +14,8 @@ Stayline runs shift handovers, manager escalation and training for a small hotel
 
 ## Accounts
 
-- Email addresses serve as usernames. Stayline does not verify mailboxes or send account emails. Never enter an email-provider password. Access to an existing hotel depends on a single-use invitation or a confirmed previous membership.
-- Save the recovery key somewhere private. Resetting a password requires that key, revokes existing sessions and issues a replacement key. The server stores salted scrypt password hashes, hashes of recovery keys and hashes of random session tokens. The key cannot be retrieved later.
+- Email addresses serve as usernames. Stayline uses email for password reset links once the mail service is configured. Never enter an email-provider password. Access to an existing hotel depends on a single-use invitation or a confirmed previous membership.
+- Password reset links expire after 30 minutes and work once. Resetting a password revokes existing sessions. The server stores salted password hashes and hashes of reset tokens.
 - On a shared computer, leave **Keep me signed in for 30 days** unchecked and sign out after your shift. This mode keeps the session in one tab for up to 12 hours with a 45-minute inactivity limit.
 - On a personal device, select **Keep me signed in for 30 days** during sign-in or registration. Reopening Stayline in the same browser opens the hotel workspace automatically. The session uses a secure, host-only HttpOnly cookie and a matching public label in browser storage. Signing out removes the remembered sign-in. Clearing site data also stops automatic sign-in.
 - The hotel database retains submitted actions and assigned training progress across logins. Unsubmitted form text and free practice are separate. Demo activity stays in that browser. The database, session credentials and hotel records are excluded from the source repository.
@@ -63,3 +63,15 @@ The hosting configuration in config/hosting.json names the DB binding. The build
 ## Pilot protocol
 
 Choose a property, one repeatable task and a consistent success rubric. Record baseline and Stayline observations with comparable staff experience and conditions. Log minutes, assists and first independent response accuracy. Capture sample size and dates, report missing data, and avoid claiming causation from a small uncontrolled pilot. Activity counts describe usage, and assignment scores alone do not establish on-shift independence. Avoid guest information. CSV participant IDs are pseudonymous and should be treated as internal data.
+
+## Configure password reset email
+
+Stayline uses Resend to deliver reset links to the email address on the account.
+
+1. Create a Resend account and verify a sending domain in its dashboard. Add the DNS records Resend provides. A Gmail address can receive the links, but it cannot serve as your verified sending domain.
+2. Create a sending-only Resend API key. In Cloudflare, open Workers & Pages → opervia → Settings → Variables and Secrets. Add `RESEND_API_KEY` as a secret.
+3. Add `RESET_FROM_EMAIL` as a secret, for example `Stayline <reset@your-verified-domain.com>`. Use your actual verified sender.
+4. Optionally add `STAYLINE_PUBLIC_ORIGIN` as a secret to your HTTPS site origin, such as `https://stayline.example.com`. The default is the current workers.dev address. Update it if you move to a custom domain.
+5. Deploy the Worker and test **Forgot password?** with an account you control. Check the Resend delivery logs if the message does not arrive.
+
+Never commit the API key to GitHub. Reset links are single-use, expire after 30 minutes, and invalidate all existing sessions when used. Existing recovery keys are no longer accepted.

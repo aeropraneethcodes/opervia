@@ -26,7 +26,18 @@ const bundle = await build({
   external: ["cloudflare:workers", "node:*"],
 
 })
+let resetMessage
 const worker = new Miniflare({
+  bindings: { RESEND_API_KEY: "test-only", RESET_FROM_EMAIL: "Stayline <reset@example.com>", STAYLINE_PUBLIC_ORIGIN: "https://opervia.test" },
+  outboundService: {
+    node: async (req, res) => {
+      let body = ""
+      for await (const chunk of req) body += chunk
+      resetMessage = JSON.parse(body)
+      res.writeHead(200, { "content-type": "application/json" })
+      res.end(JSON.stringify({ id: "test-message" }))
+    },
+  },
   modules: true,
   compatibilityDate: "2026-01-01",
   compatibilityFlags: ["nodejs_compat"],
@@ -76,7 +87,8 @@ try {
   await send("account", { ...signup, password: "tiny" }, "", 400)
   await send("account", { ...signup, email: "example" }, "", 400)
   const registered = await send("account", signup)
-  assert.ok(registered.recoveryKey && registered.token)
+  assert.ok(registered.token)
+  assert.equal(registered.recoveryKey, undefined)
   await send("account", { ...signup, email: "  TEST@EXAMPLE.COM " }, "", 409)
   await send("account", { ...signup, action: "login", password: "wrong" }, "", 401)
   const owner = await send("account", { ...signup, action: "login", email: "Test@example.com" })
@@ -85,7 +97,7 @@ try {
   const existing = await db.prepare("SELECT * FROM opervia_accounts").first()
   assert.ok(
     !JSON.stringify(existing).includes(password) &&
-      !JSON.stringify(existing).includes(registered.recoveryKey),
+      !JSON.stringify(existing).includes(registered.token),
   )
   await send("operations", { type: "read" }, "", 401)
   await send("operations", { type: "read" }, randomUUID(), 401)
@@ -180,19 +192,27 @@ try {
   const beforeReset = await openDevice()
   await send("account", { action: "logout" }, registered.token)
   await send("operations", { type: "read" }, registered.token, 401)
-  const reset = { action: "recover", email, key: registered.recoveryKey, password: randomUUID() }
-  await send("account", { ...reset, key: "bad" }, "", 401)
-  const changed = await send("account", reset)
+  await send("account", { action: "request-reset", email: "unknown@example.com" })
+  assert.equal(resetMessage, undefined)
+  await send("account", { action: "request-reset", email })
+  assert.equal(resetMessage.to[0], email)
+  assert.match(resetMessage.text, /https:\/\/opervia\.test\/#reset=/)
+  const resetToken = resetMessage.text.match(/#reset=([a-f0-9]{64})/)[1]
+  const reset = { action: "reset-password", token: resetToken, password: randomUUID() }
+  await send("account", { ...reset, token: "bad" }, "", 401)
+  await send("account", { ...reset, password: "short" }, "", 400)
+  await send("account", { action: "recover", email, key: "old", password: reset.password }, "", 400)
+  await send("account", reset)
   await send("operations", readAction, "", 401, beforeReset)
   await send("account", reset, "", 401)
   await send("operations", { type: "read" }, owner.token, 401)
   await send("account", { ...signup, action: "login" }, "", 401)
+  const changed = await send("account", { action: "login", email, password: reset.password })
   assert.equal((await send("operations", { type: "read" }, changed.token)).me, property.me)
-  assert.notEqual(changed.recoveryKey, registered.recoveryKey)
   await db.prepare("UPDATE opervia_sessions SET active=0").run()
   await send("pilot-data", null, changed.token, 401)
   const newMember = await send("account", { ...signup, email: "signup@example.org", remember: true })
-  assert.ok(newMember.device && newMember.recoveryKey && !newMember.token)
+  assert.ok(newMember.device && !newMember.recoveryKey && !newMember.token)
   const ownDevice = { cookie: lastCookie.split(";")[0], "x-opervia-device": newMember.device }
   assert.equal((await send("operations", readAction, "", 200, ownDevice)).empty, true)
   const temporary = await send(
@@ -209,7 +229,7 @@ try {
   for (let n = 0; n < 12; n++) await send("account", bad, "", 401)
   await send("account", bad, "", 429)
   console.log(
-    "Passed 30-day sign-in, tab sign-in, cookie binding, invitation, role, CSV, logout, recovery, expiry and throttling tests on isolated D1.",
+    "Passed 30-day sign-in, tab sign-in, cookie binding, invitation, role, CSV, logout, email reset, expiry and throttling tests on isolated D1.",
   )
 } finally {
   await worker.dispose()

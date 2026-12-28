@@ -118,7 +118,6 @@ export async function enterAccount(fields: Record<string, string>, remember = fa
     token?: string
     device?: string
     error?: string
-    recoveryKey?: string
   }
   if (!r.ok || !(result.token || result.device))
     throw Error(result.error || "Couldn’t sign in. Try again.")
@@ -133,7 +132,6 @@ export async function enterAccount(fields: Record<string, string>, remember = fa
     sessionStorage.setItem(key, result.token)
     sessionStorage.setItem(last, String(Date.now()))
   }
-  return result.recoveryKey
 }
 
 export async function signOut() {
@@ -156,4 +154,11 @@ export async function signOut() {
   }
   pinned = undefined
   location.replace("/")
+}
+
+export async function passwordAction(fields: Record<string, string>) {
+  const response = await request(fields)
+  let result: { ok?: boolean; error?: string }
+  try { result = await response.json() } catch { throw Error("Couldn’t reach Stayline. Try again.") }
+  if (!response.ok || !result.ok) throw Error(result.error || "Couldn’t complete the request.")
 }

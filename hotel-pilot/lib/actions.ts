@@ -135,6 +135,11 @@ export async function apply(s: State, u: Person, a: Action, choose?: Choose): Pr
       log("Removed " + p.name + " from the team")
       break
     }
+    case "profile": {
+      u.name = read("name", 55)
+      log("Updated their display name")
+      break
+    }
     case "report": {
       const t = {
         id: id(),

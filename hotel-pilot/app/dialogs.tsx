@@ -36,10 +36,11 @@ import {
   status,
 } from "./ui"
 import { BriefList, AssignmentRows, Checklist, TeamRows } from "./pages"
-import { isRemembered, signOut } from "./access"
+import { isRemembered, signOut, memberFetch } from "./access"
+import { googleToken } from "@/lib/firebase-client"
 import { extract } from "@/lib/import"
 function Account() {
-  const { isDemo, u, switchUser, connect, all, hotel } = useApp()
+  const { isDemo, u, switchUser, connect, all, hotel, open } = useApp()
   const [choices, set] = useState<State["people"]>([])
   useEffect(() => {
     if (isDemo)
@@ -107,6 +108,8 @@ function Account() {
             Changes in this workspace are saved for your team. Each person uses their own Stayline sign-in
             and a single-use team invitation.
           </p>
+          <button className="btn" onClick={() => open("profile")}>Edit display name</button>
+          <button className="btn" onClick={() => open("delete-account")}>Delete account</button>
           <button className="btn primary" onClick={() => connect({ type: "read", refresh: true })}>
             Refresh workspace
           </button>
@@ -119,6 +122,44 @@ function Account() {
               : "This tab signs out after 45 minutes without a server request. Sign out before sharing this computer."}
           </small>
         </>
+      )}
+    </ModalShell>
+  )
+}
+function DeleteAccount() {
+  const { u, all, fail } = useApp()
+  const [method, setMethod] = useState("password")
+  const [working, setWorking] = useState(false)
+  const managers = all.people.filter(p => p.id !== u.id && p.access === "Manager" && p.active && !p.archived)
+  const owner = u.access === "Owner"
+  async function submit(d: Record<string, string>) {
+    if (working || d.confirm !== "DELETE") return fail("Type DELETE to confirm.")
+    setWorking(true)
+    try {
+      const proof = method === "google" ? { token: await googleToken() } : { password: d.password }
+      const response = await memberFetch("/api/account/delete", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...proof, confirm: d.confirm, successor: d.successor }),
+      })
+      const result = await response.json() as { ok?: boolean; error?: string }
+      if (!response.ok || !result.ok) throw Error(result.error || "Couldn’t delete your account.")
+      await signOut()
+    } catch (e) { fail(e instanceof Error ? e.message : "Couldn’t delete your account.") }
+    finally { setWorking(false) }
+  }
+  return (
+    <ModalShell title="Delete your account">
+      <p>This permanently removes your Stayline sign-in. Hotel records and historical activity remain with the workspace. You can register the same email again, but a manager must invite the new account to rejoin.</p>
+      {owner && !managers.length ? (
+        <p>As owner, you must first invite an active manager to take ownership. Return here after they have joined.</p>
+      ) : (
+        <Form submit="Delete account permanently" danger disabled={working} onSave={submit}>
+          {owner && <Select name="successor" label="Transfer ownership to" list={managers.map(p => [p.id, p.name])} />}
+          <Select name="method" label="Confirm your sign-in with" list={[["password", "Stayline password"], ["google", "Linked Google account"]]} value={method} change={setMethod} />
+          {method === "password" && <Field name="password" label="Stayline password" type="password" max={256} />}
+          <Field name="confirm" label="Type DELETE to confirm" max={6} />
+          <small>End any active shifts before deleting your account.</small>
+        </Form>
       )}
     </ModalShell>
   )
@@ -1121,6 +1162,16 @@ export function Dialogs() {
           </button>
         </ModalShell>
       )
+    case "profile":
+      return (
+        <ModalShell title="Edit display name">
+          <Form submit="Save name" onSave={(d) => send({ type: "profile", name: d.name }, "Display name updated")}>
+            <Field name="name" label="Your display name" value={u.name} max={55} focus />
+          </Form>
+        </ModalShell>
+      )
+    case "delete-account":
+      return <DeleteAccount />
     case "create":
       return (
         <ModalShell title="Set up your first hotel">

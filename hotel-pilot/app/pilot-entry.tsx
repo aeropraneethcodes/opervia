@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { ArrowLeft, Eye, EyeOff, Mail } from "lucide-react"
 import { HotelScene } from "./scene"
-import { googleToken } from "@/lib/firebase-client"
+import { googleToken, prepareGoogleSignIn } from "@/lib/firebase-client"
 import { canRemember, enterAccount, enterGoogle, hasSession, passwordAction } from "./access"
 
 type View = "login" | "register" | "request" | "sent" | "reset"
@@ -29,6 +29,7 @@ export function PilotEntry({ initial, expired, initialView }: {
   const [email, setEmail] = useState("")
   const [token, setToken] = useState("")
   const [linkToken, setLinkToken] = useState("")
+  useEffect(() => { void prepareGoogleSignIn().catch(() => {}) }, [])
   const resetLinkOpened = useRef(false)
   async function finishGoogle(idToken: string, password?: string) {
     const result = await enterGoogle(idToken, remember, password)

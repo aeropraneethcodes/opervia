@@ -2,13 +2,20 @@
 import { initializeApp, getApps, getApp } from "firebase/app"
 import { getAuth, GoogleAuthProvider, inMemoryPersistence, setPersistence, signInWithPopup, signOut } from "firebase/auth"
 
-const config = {
-  apiKey: "AIzaSyBjV0zg8M4a97T0mZEnS9Dj6atS2zdYvwE",
-  authDomain: "stayline-c4331.firebaseapp.com",
-  projectId: "stayline-c4331",
-  appId: "1:870004246552:web:78fbb708b22cf48e3b9b6d",
+type WebConfig = { apiKey: string; authDomain: string; projectId: string; appId: string }
+let configRequest: Promise<WebConfig> | undefined
+export function prepareGoogleSignIn() {
+  if (!configRequest) {
+    configRequest = fetch("/api/firebase-config", { cache: "no-store", credentials: "same-origin" })
+      .then(async response => {
+        if (!response.ok) throw Error("Google sign-in is not configured yet. Contact your workspace administrator.")
+        return await response.json() as WebConfig
+      }).catch(error => { configRequest = undefined; throw error })
+  }
+  return configRequest
 }
 export async function googleToken() {
+  const config = await prepareGoogleSignIn()
   const app = getApps().length ? getApp() : initializeApp(config)
   const auth = getAuth(app)
   await setPersistence(auth, inMemoryPersistence)

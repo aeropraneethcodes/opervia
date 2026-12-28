@@ -35,6 +35,18 @@ export function AssistantMark({ active = false }: { active?: boolean }) {
           <g transform="translate(70 47) scale(.09 .15)" fill="#E5D4AA"><path d="M8 100V45C8 21 26 4 48 4S88 21 88 45V100H68C80 90 83 77 75 66C69 56 55 49 43 42C33 36 32 28 40 22C50 14 68 20 74 38L77 38C73 17 61 11 47 12C29 13 18 26 20 42C22 56 36 63 50 71C61 78 65 84 61 91C56 100 39 97 30 88C25 83 22 77 20 70H17V100Z"/></g>
           <path d="m35 22 27 6" stroke="#F0F3FF" strokeOpacity=".75" strokeWidth="1.6" strokeLinecap="round"/>
         </g>
+        {active && (
+          <g className="cube-antennas" strokeLinecap="round" strokeLinejoin="round">
+            <g stroke="#354E87" strokeWidth="2.2">
+              <path d="M36 19 34 10M61 23 64 13"/>
+              <circle cx="34" cy="9" r="2.5" fill="#DCE7FF"/>
+              <circle cx="64" cy="12" r="2.5" fill="#DCE7FF"/>
+            </g>
+            <g className="cube-signal" stroke="#8FA9EE" strokeWidth="1.8">
+              <path d="M28 9q0-5 5-7m7 5q3 3 2 7M58 10q2-5 7-6m5 8q1 4-2 7"/>
+            </g>
+          </g>
+        )}
       </svg>
     </span>
   )

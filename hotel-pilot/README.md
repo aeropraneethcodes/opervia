@@ -75,3 +75,9 @@ Stayline uses Resend to deliver reset links to the email address on the account.
 5. Deploy the Worker and test **Forgot password?** with an account you control. Check the Resend delivery logs if the message does not arrive.
 
 Never commit the API key to GitHub. Reset links are single-use, expire after 30 minutes, and invalidate all existing sessions when used. Existing recovery keys are no longer accepted.
+
+## Google sign-in
+
+Google sign-in uses Firebase Authentication project `stayline-c4331`. Enable Google in Firebase Authentication and add the deployed hostname under Authorized domains. The Worker verifies Firebase ID tokens and creates normal Stayline sessions. Existing password accounts must enter their Stayline password to link Google. Hotel access remains subject to Stayline permissions.
+
+The web configuration is public. Never commit OAuth client secrets or service account private keys. Verify new and existing accounts on the deployed site after deployment.

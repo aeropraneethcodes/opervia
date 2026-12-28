@@ -3,6 +3,7 @@
 let initialized = false
 
 const schema = [
+  "CREATE TABLE IF NOT EXISTS opervia_google_identities (google_uid TEXT PRIMARY KEY NOT NULL, user_id TEXT NOT NULL UNIQUE REFERENCES opervia_accounts(user_id) ON DELETE CASCADE)",
   "CREATE TABLE IF NOT EXISTS portfolios (id TEXT PRIMARY KEY NOT NULL, revision INTEGER NOT NULL, state TEXT NOT NULL)",
   "CREATE TABLE IF NOT EXISTS limits (id TEXT PRIMARY KEY NOT NULL, since INTEGER NOT NULL, requests INTEGER NOT NULL)",
   "CREATE TABLE IF NOT EXISTS pilot_events (id TEXT PRIMARY KEY NOT NULL, portfolio TEXT NOT NULL, hotel TEXT NOT NULL, actor TEXT NOT NULL, role TEXT NOT NULL, department TEXT NOT NULL, kind TEXT NOT NULL, at INTEGER NOT NULL, subject TEXT NOT NULL, value INTEGER)",

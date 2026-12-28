@@ -114,6 +114,10 @@ export async function enterAccount(fields: Record<string, string>, remember = fa
     throw Error("Allow site storage to keep your sign-in in this tab.")
   }
   const r = await request({ ...fields, remember })
+  return acceptSession(r)
+}
+
+async function acceptSession(r: Response) {
   const result = (await r.json()) as {
     token?: string
     device?: string
@@ -132,6 +136,18 @@ export async function enterAccount(fields: Record<string, string>, remember = fa
     sessionStorage.setItem(key, result.token)
     sessionStorage.setItem(last, String(Date.now()))
   }
+}
+
+export async function enterGoogle(token: string, remember: boolean, password?: string) {
+  const response = await fetch("/api/google", {
+    method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token, remember, password }),
+  })
+  const result = await response.clone().json() as { error?: string; linkRequired?: boolean }
+  if (result.linkRequired) return { linkRequired: true, error: result.error }
+  await acceptSession(response)
+  return { linkRequired: false }
 }
 
 export async function signOut() {

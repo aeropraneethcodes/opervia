@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { ArrowLeft, Eye, EyeOff, Mail } from "lucide-react"
 import { HotelScene } from "./scene"
-import { canRemember, enterAccount, hasSession, passwordAction } from "./access"
+import { googleToken } from "@/lib/firebase-client"
+import { canRemember, enterAccount, enterGoogle, hasSession, passwordAction } from "./access"
 
 type View = "login" | "register" | "request" | "sent" | "reset"
 const titles = {
@@ -27,7 +28,40 @@ export function PilotEntry({ initial, expired, initialView }: {
   const [reveal, setReveal] = useState(false)
   const [email, setEmail] = useState("")
   const [token, setToken] = useState("")
+  const [linkToken, setLinkToken] = useState("")
   const resetLinkOpened = useRef(false)
+  async function finishGoogle(idToken: string, password?: string) {
+    const result = await enterGoogle(idToken, remember, password)
+    if (result.linkRequired) {
+      setLinkToken(idToken)
+      setError(result.error || "Enter your existing Stayline password to link Google.")
+    } else {
+      location.replace("/?workspace=1")
+    }
+  }
+  async function googleSignIn() {
+    if (pending || checking) return
+    setPending(true)
+    setError("")
+    setNotice("")
+    try {
+      if (remember && !(await canRemember())) throw Error("Couldn’t save a sign-in on this device.")
+      await finishGoogle(await googleToken())
+    } catch (e) {
+      const code = (e as { code?: string })?.code
+      setError(code === "auth/popup-closed-by-user" ? "Google sign-in was cancelled." :
+        e instanceof Error ? e.message : "Google sign-in failed. Try again.")
+    } finally { setPending(false) }
+  }
+  async function linkGoogle(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const password = String(new FormData(e.currentTarget).get("password") || "")
+    setPending(true)
+    setError("")
+    try { await finishGoogle(linkToken, password) }
+    catch (e) { setError(e instanceof Error ? e.message : "Please try again.") }
+    finally { setPending(false) }
+  }
   useEffect(() => {
     function readLink() {
       const value = new URLSearchParams(location.hash.slice(1)).get("reset")
@@ -52,6 +86,7 @@ export function PilotEntry({ initial, expired, initialView }: {
   function show(next: View) {
     if (pending || checking) return
     setView(next)
+    setLinkToken("")
     setReveal(false)
     setError("")
     setNotice("")
@@ -105,7 +140,17 @@ export function PilotEntry({ initial, expired, initialView }: {
       <h1 className={accountView ? "login-title" : undefined}>{title}</h1>
       <p className={accountView ? "arrival-description login-description" : "arrival-description"}>{message}</p>
       {notice && <p role="status" className="key-info">{notice}</p>}
-      {view === "sent" ? (
+      {accountView && linkToken ? (
+        <form className="account-form" onSubmit={linkGoogle}>
+          <label>Existing Stayline password
+            <input name="password" type="password" autoComplete="current-password" required maxLength={256} />
+          </label>
+          {error && <div role="alert" className="entry-error">{error}</div>}
+          <button className="arrival-submit" disabled={pending}>Link Google and sign in</button>
+          <button type="button" className="entry-link" disabled={pending}
+            onClick={() => { setLinkToken(""); setError("") }}>Cancel</button>
+        </form>
+      ) : view === "sent" ? (
         <div className="account-options">
           <p><Mail size={18} style={{ display: "inline-block", verticalAlign: "middle" }} /> Check your spam folder too.</p>
           <button className="entry-link" onClick={() => show("request")}>Request another link</button>
@@ -155,7 +200,11 @@ export function PilotEntry({ initial, expired, initialView }: {
             onClick={() => show("request")}>Forgot password?</button>}
         </form>
       )}
-      {accountView && <div className="entry-change">
+      {accountView && !linkToken && <div style={{ marginTop: 12 }}>
+        <button type="button" className="arrival-submit" style={{ width: "100%", background: "transparent", color: "inherit", border: "1px solid currentColor" }}
+          disabled={pending || checking} onClick={() => void googleSignIn()}>Continue with Google</button>
+      </div>}
+      {accountView && !linkToken && <div className="entry-change">
         {view === "login" ? "New to Stayline?" : "Already have an account?"}{" "}
         <button type="button" className="entry-link" disabled={pending || checking}
           onClick={() => show(view === "login" ? "register" : "login")}>

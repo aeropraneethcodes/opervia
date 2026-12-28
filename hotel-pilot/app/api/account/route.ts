@@ -17,6 +17,7 @@ import {
 } from "@/lib/account"
 
 import { deviceLifetime, idleTime, lifetime } from "@/lib/session-policy"
+import { ensureSchema } from "@/lib/ensure-schema"
 
 export const dynamic = "force-dynamic"
 const reply = (value: unknown, status = 200, cookie?: string) =>
@@ -65,6 +66,7 @@ export async function POST(req: Request) {
       )
     }
     const db = authDB()
+    await ensureSchema(db)
     const now = Date.now()
     if (action === "logout") {
       const current = credential(req)
@@ -81,7 +83,7 @@ export async function POST(req: Request) {
     if (!email) return fail("Enter a valid email address.")
     const password = body.password
     if (typeof password !== "string" || !password || password.length > 256)
-      return fail("Enter an Stayline password of up to 256 characters.")
+      return fail("Enter a Stayline password of up to 256 characters.")
     if (
       action !== "login" &&
       (Array.from(password.trim()).length < 15 || password.toLowerCase() === email)
@@ -166,7 +168,8 @@ export async function POST(req: Request) {
     if (remembered)
       return reply({ device: deviceTag(token), recoveryKey: code }, 200, deviceCookie(token))
     return reply({ token, recoveryKey: code }, 200, previous ? deviceCookie("") : undefined)
-  } catch {
+  } catch (error) {
+    console.error("Stayline account request failed", error instanceof Error ? error.name : "UnknownError")
     return fail("We couldn’t reach your account. Please try again.", 503)
   }
 }

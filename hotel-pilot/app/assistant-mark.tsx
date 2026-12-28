@@ -1,36 +1,42 @@
 "use client"
 import { useId } from "react"
 
-// A small, original isometric character for the workspace assistant.
+// Pip, Stayline's illustrated guide. The arched badge echoes the Stayline mark.
 export function AssistantMark({ active = false }: { active?: boolean }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "")
   return (
     <span className={"assistant-mark" + (active ? " is-searching" : "")} aria-hidden="true">
-      <svg viewBox="0 0 80 80" fill="none">
+      <svg viewBox="0 0 96 96" fill="none">
         <defs>
-          <linearGradient id={id + "top"} x1="12" y1="18" x2="65" y2="37" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#D7E6FF"/><stop offset="1" stopColor="#829FE4"/>
+          <linearGradient id={id + "cap"} x1="20" y1="16" x2="72" y2="41" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#E3E8FF"/><stop offset="1" stopColor="#96A9E8"/>
           </linearGradient>
-          <linearGradient id={id + "front"} x1="15" y1="32" x2="50" y2="70" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#91AFF0"/><stop offset="1" stopColor="#5677C5"/>
+          <linearGradient id={id + "face"} x1="14" y1="33" x2="65" y2="79" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#A6B9F6"/><stop offset=".58" stopColor="#7796E2"/><stop offset="1" stopColor="#5978C2"/>
           </linearGradient>
-          <linearGradient id={id + "side"} x1="49" y1="39" x2="69" y2="60" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#4E70B8"/><stop offset="1" stopColor="#263F79"/>
+          <linearGradient id={id + "edge"} x1="65" y1="38" x2="85" y2="66" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#526FAF"/><stop offset="1" stopColor="#273D72"/>
           </linearGradient>
         </defs>
-        <ellipse cx="40" cy="70" rx="24" ry="4" fill="#263F79" opacity=".13"/>
+        <ellipse cx="49" cy="82" rx="29" ry="4" fill="#203564" opacity=".16"/>
         <g className="cube-body">
-          <path d="M13 28 39 13 Q41 12 44 14 L65 26 Q68 28 68 31 V52 Q68 55 65 57 L44 70 Q41 72 38 70 L15 57 Q12 55 12 52 V32 Q12 29 13 28Z" fill="#4966AA"/>
-          <path d="M14 28 39 13 Q41 12 44 14 L65 26 Q68 28 65 30 L42 44Z" fill={`url(#${id}top)`}/>
-          <path d="M12 31 Q12 28 15 30 L42 44 V71 Q40 72 38 70 L15 57 Q12 55 12 52Z" fill={`url(#${id}front)`}/>
-          <path d="M42 44 68 29 V52 Q68 55 65 57 L44 70 Q43 71 42 71Z" fill={`url(#${id}side)`}/>
-          <path d="m16 30 25 14 24-15" stroke="#E5EEFF" strokeOpacity=".55" strokeWidth="1.5" strokeLinejoin="round"/>
-          <g className="cube-eyes" fill="#142C56">
-            <ellipse cx="23" cy="44" rx="2.7" ry="4.1" transform="rotate(-24 23 44)"/>
-            <ellipse cx="34" cy="50" rx="2.7" ry="4.1" transform="rotate(-24 34 50)"/>
+          <path d="M17 29 36 17 Q39 15 43 16 L77 23 Q82 24 83 29 L84 59 Q84 63 80 66 L66 77 Q63 80 58 79 L21 70 Q16 69 15 64 L12 37 Q12 32 17 29Z" fill="#344D89"/>
+          <path d="m16 30 20-13q3-2 7-1l34 7q5 1 6 5L64 43 15 33Z" fill={`url(#${id}cap)`}/>
+          <path d="m64 42 19-14 1 31q0 4-4 7L66 77q-2 2-5 2Z" fill={`url(#${id}edge)`}/>
+          <path d="M16 30 60 39q5 1 5 6l-2 30q0 5-5 4l-37-9q-5-1-6-6l-3-27q0-6 4-7Z" fill={`url(#${id}face)`}/>
+          <path d="m17 32 42 9q3 1 4 4" stroke="#EDF1FF" strokeOpacity=".7" strokeWidth="1.5" strokeLinecap="round"/>
+          <g className="cube-eyes">
+            <path d="M27 44q0-4 3-4t4 5l1 4q0 4-3 4t-4-5Z M45 48q0-4 3-4t4 5l1 4q0 4-3 4t-4-5Z" fill="#1D315D"/>
+            <circle cx="30" cy="43" r="1.2" fill="#EFF4FF"/><circle cx="48" cy="47" r="1.2" fill="#EFF4FF"/>
           </g>
-          <path d="M25 53 Q28 58 32 57" stroke="#203B70" strokeWidth="1.8" strokeLinecap="round"/>
-          <path d="m52 48 9-5" stroke="#A9C2F5" strokeWidth="2" strokeLinecap="round" opacity=".65"/>
+          <path d="M34 58q5 8 13 4" stroke="#243B6C" strokeWidth="2.2" strokeLinecap="round"/>
+          <path d="m22 54 4 1m28 5 4 1" stroke="#D2C7F6" strokeWidth="2.5" strokeLinecap="round"/>
+          <path d="m70 50 9-6v12q0 3-3 5l-6 5Z" fill="#243B6D" opacity=".65"/>
+          <g stroke="#E5D4AA" strokeWidth="1.35" strokeLinecap="round">
+            <path d="M71 61v-8q0-4 3-6t3 2v8"/>
+            <path d="M73 60v-7q0-3 2-4t0 3v6"/>
+          </g>
+          <path d="m35 22 27 6" stroke="#F0F3FF" strokeOpacity=".75" strokeWidth="1.6" strokeLinecap="round"/>
         </g>
       </svg>
     </span>

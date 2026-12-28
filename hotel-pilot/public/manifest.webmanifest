@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Stayline",
+  "short_name": "Stayline",
+  "description": "Hotel team shifts, training and procedures.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#172c4b",
+  "theme_color": "#172c4b",
+  "icons": [
+    { "src": "/stayline-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/stayline-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

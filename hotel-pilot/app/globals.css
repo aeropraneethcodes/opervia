@@ -1942,3 +1942,13 @@ body:has(dialog[open]) {
   .assistant-mark * { animation: none !important; }
   .chat .suggestions .btn:hover { transform: none; }
 }
+
+.guide-intro {
+  color: var(--muted);
+  max-width: 34rem;
+  margin: 0 auto 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.chatEmpty > .assistant-mark { width: 106px; height: 106px; flex-basis: 106px; }
+.assistant-mark .cube-body { transform-origin: 48px 48px; }

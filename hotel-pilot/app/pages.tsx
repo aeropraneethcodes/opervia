@@ -623,7 +623,7 @@ function Query({ q }: { q: Ask }) {
       <div className="reply">
         <AssistantMark />
         <div className="grow stack">
-          <b>Stayline</b>
+          <b>Stayline Guide</b>
           <p className="pre">{q.answer}</p>
           {doc && (
             <button
@@ -767,7 +767,7 @@ function Assistant() {
     <div className="stack chat">
       <Heading
         title="Ask Stayline"
-        sub="Answers use the selected property’s approved procedures and shift records."
+        sub="A quick hand with your property’s procedures, shifts and training."
       >
         {history.length > 0 && (
           <button
@@ -797,7 +797,8 @@ function Assistant() {
           {!history.length && !searching ? (
             <div className="chatEmpty">
               <AssistantMark />
-              <h2>What’s happening on shift?</h2>
+              <h2>What can I help with?</h2>
+              <p className="guide-intro">I’m Stayline Guide. Ask about your shift or pick a question to get started.</p>
               <div className="suggestions">
                 {suggestions.map((v) => (
                   <button key={v} className="btn" disabled={busy} onClick={() => ask(v)}>

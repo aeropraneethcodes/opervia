@@ -4,6 +4,7 @@ import "./pilot.css"
 export const metadata: Metadata = {
   title: "Stayline | Hotel operations",
   description: "Coach staff, check procedures and run the next shift.",
+  manifest: "/manifest.webmanifest",
   icons: { icon: "/favicon.svg" },
 }
 export default function Layout({ children }: { children: React.ReactNode }) {

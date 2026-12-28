@@ -33,6 +33,20 @@ export default function AboutStayline() {
         <article><h2>Hotel procedures</h2><p>Keep approved guidance close at hand for front desk, housekeeping and shift leads.</p></article>
         <article><h2>Shift handovers</h2><p>Give incoming teams a clear record of updates and work that needs attention.</p></article>
       </section>
+      <section className={styles.team} aria-labelledby="developer-heading">
+        <div className={styles.teamIntro}>
+          <p className={styles.eyebrow}>Behind Stayline</p>
+          <h2 id="developer-heading">Meet the developer</h2>
+        </div>
+        <article className={styles.person}>
+          <div className={styles.initials} aria-hidden="true">PA</div>
+          <div>
+            <h3>Praneeth Aravelli</h3>
+            <p className={styles.role}>Developer</p>
+            <p>Praneeth is a student developer with an interest in engineering and entrepreneurship. He is building Stayline to help hotel teams make staff training, procedures and shift handovers easier to manage.</p>
+          </div>
+        </article>
+      </section>
       <footer className={styles.footer}>Stayline · Hotel operations workspace</footer>
     </main>
   )

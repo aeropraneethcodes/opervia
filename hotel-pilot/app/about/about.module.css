@@ -14,3 +14,12 @@
 .features p { line-height: 1.6; color: #30445d; margin: 0; }
 .footer { max-width: 1120px; margin: auto; padding: 24px clamp(20px, 5vw, 56px); border-top: 1px solid #d9dce1; font-size: .9rem; }
 .page a:focus-visible { outline: 3px solid #4569bc; outline-offset: 4px; }
+
+.team { max-width: 1120px; margin: auto; padding: 0 clamp(20px, 5vw, 56px) 64px; }
+.teamIntro h2 { font: 400 clamp(2rem, 4vw, 3.3rem)/1.1 Georgia, serif; letter-spacing: -.035em; margin: 10px 0 24px; }
+.person { display: flex; gap: 22px; align-items: flex-start; max-width: 720px; padding: clamp(20px, 4vw, 32px); background: #fff; border: 1px solid #d9dce1; border-radius: 16px; }
+.initials { display: grid; place-items: center; flex: 0 0 64px; height: 64px; border-radius: 15px; background: #132947; color: #f7f5ef; font: 26px Georgia, serif; }
+.person h3 { margin: 0; font: 400 1.8rem Georgia, serif; }
+.person p { color: #30445d; line-height: 1.6; margin: 8px 0 0; }
+.person .role { font-size: .85rem; font-weight: 700; letter-spacing: .04em; margin: 4px 0 10px; }
+@media (max-width: 480px) { .person { flex-direction: column; } .initials { flex-basis: auto; width: 56px; height: 56px; } }

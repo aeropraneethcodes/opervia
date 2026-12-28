@@ -35,7 +35,6 @@ export default function AboutStayline() {
         </div>
         <div className={styles.people}>
         <article className={styles.person}>
-          <div className={styles.initials} aria-hidden="true">PA</div>
           <div>
             <h3>Praneeth Aravelli</h3>
             <p className={styles.role}>Developer</p>
@@ -43,7 +42,6 @@ export default function AboutStayline() {
           </div>
         </article>
         <article className={styles.person}>
-          <div className={styles.initials} aria-hidden="true">AD</div>
           <div>
             <h3>Anay Desai</h3>
             <p className={styles.role}>Stayline team</p>

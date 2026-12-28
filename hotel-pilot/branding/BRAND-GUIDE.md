@@ -6,9 +6,9 @@ Stayline is a shared workspace for hotel teams to manage shifts, training and pr
 Suggested tagline: **Clear shifts. Confident teams.**
 
 ## Logo
-The four-line arch follows the mark already used in the Stayline interface. The serif wordmark gives the name a quiet, hospitality-focused character. Use the navy horizontal logo on light backgrounds and the cream or white version on dark backgrounds. Use the arch alone for small spaces, icons and avatars.
+The custom S monogram sits inside a single architectural doorway. Its curved counter suggests a continuous handover between shifts. The serif wordmark gives the name a quiet, hospitality-focused character. Use the navy horizontal logo on light backgrounds and the cream or white version on dark backgrounds. Use the monogram alone for small spaces, icons and avatars.
 
-Keep clear space at least one arch-line spacing around the mark. Do not stretch, rotate, add shadows or place the logo over a busy photograph. For small sizes, use the icon and check that the lines remain distinct. Suggested minimum horizontal width is 120 px.
+Keep clear space at least one quarter of the monogram width around the mark. Do not stretch, rotate, add shadows or place the logo over a busy photograph. For small sizes, use the icon and check that the lines remain distinct. Suggested minimum horizontal width is 120 px.
 
 ## Colors
 | Color | Hex | Use |
@@ -29,7 +29,7 @@ Playfair Display Regular is used for the exported wordmark. The letters are outl
 Write clearly, warmly and directly. Say “Your shift is ready to review” and “Ask your manager for an invitation.” Avoid claims of guaranteed results or suggesting a training exercise grants sign-off.
 
 ## Stayline Guide
-The blue illustrated cube is the in-product guide. Its arch badge connects it to the brand. Use it for help, search and training moments. Keep the main wordmark prominent in advertisements and do not imply the guide is a human employee.
+The blue illustrated cube is the in-product guide. Its badge connects it to the brand. Use it for help, search and training moments. Keep the main wordmark prominent in advertisements and do not imply the guide is a human employee.
 
 ## Example copy
 **Website:** Keep every shift connected. Give your team one place for training, handovers and approved procedures.

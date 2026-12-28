@@ -82,16 +82,8 @@ export function relative(n: number, now: number) {
 }
 export function Mark() {
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 44 44"
-      width="37"
-      height="37"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.8"
-    >
-      <path d="M3 41V21a19 19 0 0 1 38 0v20M9 41V21a13 13 0 0 1 26 0v20M15 41V21a7 7 0 0 1 14 0v20M22 41V21" />
+    <svg aria-hidden viewBox="0 0 96 104" width="37" height="37" fill="currentColor">
+      <path d="M8 100V45C8 21 26 4 48 4S88 21 88 45V100H68C80 90 83 77 75 66C69 56 55 49 43 42C33 36 32 28 40 22C50 14 68 20 74 38L77 38C73 17 61 11 47 12C29 13 18 26 20 42C22 56 36 63 50 71C61 78 65 84 61 91C56 100 39 97 30 88C25 83 22 77 20 70H17V100Z" />
     </svg>
   )
 }

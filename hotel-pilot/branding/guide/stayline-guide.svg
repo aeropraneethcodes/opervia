@@ -24,10 +24,7 @@
           <path d="M34 58q5 8 13 4" stroke="#243B6C" stroke-width="2.2" stroke-linecap="round"/>
           <path d="m22 54 4 1m28 5 4 1" stroke="#D2C7F6" stroke-width="2.5" stroke-linecap="round"/>
           <path d="m70 50 9-6v12q0 3-3 5l-6 5Z" fill="#243B6D" opacity=".65"/>
-          <g stroke="#E5D4AA" stroke-width="1.35" stroke-linecap="round">
-            <path d="M71 61v-8q0-4 3-6t3 2v8"/>
-            <path d="M73 60v-7q0-3 2-4t0 3v6"/>
-          </g>
+          <g transform="translate(70 47) scale(.09 .15)" fill="#E5D4AA"><path d="M8 100V45C8 21 26 4 48 4S88 21 88 45V100H68C80 90 83 77 75 66C69 56 55 49 43 42C33 36 32 28 40 22C50 14 68 20 74 38L77 38C73 17 61 11 47 12C29 13 18 26 20 42C22 56 36 63 50 71C61 78 65 84 61 91C56 100 39 97 30 88C25 83 22 77 20 70H17V100Z"/></g>
           <path d="m35 22 27 6" stroke="#F0F3FF" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>
         </g>
       </svg>

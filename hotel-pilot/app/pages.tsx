@@ -600,7 +600,7 @@ function Knowledge() {
     </div>
   )
 }
-function Query({ q }: { q: Ask }) {
+function Query({ q, onAsk, busy, latest }: { q: Ask; onAsk: (question: string) => void; busy: boolean; latest: boolean }) {
   const { s, open, go, send, manage, scope } = useApp()
   const doc = s.policies.find((x) => x.id === q.source && x.status === "Approved")
   const next: Record<string, string> = {
@@ -610,6 +610,9 @@ function Query({ q }: { q: Ask }) {
     inbox: "Inbox",
     approval: "Approvals",
     team: "Team",
+    myshift: "Shifts",
+    mytraining: "Training",
+    myreports: "Inbox",
   }
   return (
     <div className="chatPair">
@@ -617,7 +620,7 @@ function Query({ q }: { q: Ask }) {
       <div className="reply">
         <AssistantMark />
         <div className="grow stack">
-          <b>Stayline Guide</b>
+          <div className="guide-speaker"><b>Stayline Guide</b><span>{q.source ? "Approved procedure" : ["reportdraft", "swapdraft"].includes(q.intent) ? "Review before sending" : "Workspace guidance"}</span></div>
           <p className="pre">{q.answer}</p>
           {doc && (
             <button
@@ -629,6 +632,11 @@ function Query({ q }: { q: Ask }) {
             </button>
           )}
           <div className="actions">
+            {["reportdraft", "swapdraft"].includes(q.intent) && (
+              <button className="btn primary" onClick={() => open("report", undefined, q.hotel, undefined, q.intent === "swapdraft" ? "Shift support" : /broken|leak|maintenance|stuck|not working/i.test(q.question) ? "Maintenance" : "Manager assistance")}>
+                {q.intent === "swapdraft" ? "Draft shift request" : "Review report form"}
+              </button>
+            )}
             {next[q.intent] && (
               <button
                 className="btn"
@@ -672,6 +680,9 @@ function Query({ q }: { q: Ask }) {
               >
                 Review task
               </button>
+            )}
+            {doc && q.section && latest && (
+              <button className="btn" disabled={busy} onClick={() => onAsk("Next step")}>Next step</button>
             )}
             {doc && manage && (
               <button className="btn" onClick={() => open("exercise", doc.id, doc.hotel, q.answer)}>
@@ -717,6 +728,13 @@ function Query({ q }: { q: Ask }) {
               <ThumbsDown size={16} />
             </button>
           </div>
+          {latest && ["greeting", "help", "myshift", "mytraining", "myreports"].includes(q.intent) && (
+            <div className="guide-followups" aria-label="Suggested follow-up questions">
+              {["Show my shift checklist", "Show my training progress", "Show my reports"].map(question => (
+                <button key={question} disabled={busy} onClick={() => onAsk(question)}>{question}</button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -750,7 +768,7 @@ function Assistant() {
   const suggestions = [
     "Can a guest check in early?",
     "What needs attention today?",
-    "Show the last handover",
+    "Show my shift checklist",
     canManage(u)
       ? trainee
         ? "What should I teach " + trainee.name + "?"
@@ -802,7 +820,7 @@ function Assistant() {
               </div>
             </div>
           ) : (
-            history.map((a) => <Query key={a.id} q={a} />)
+            history.map((a) => <Query key={a.id} q={a} onAsk={(question) => void ask(question)} busy={busy} latest={history.at(-1)?.id === a.id} />)
           )}
           {searching && (
             <div className="assistant-pending" role="status">

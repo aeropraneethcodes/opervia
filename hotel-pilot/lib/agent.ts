@@ -13,6 +13,7 @@ import {
   recommendations,
 } from "./model"
 import { cases } from "./cases"
+import { guidedReply } from "./guide-intents"
 import { lookup, rankTitle, sections, type Choose } from "./retrieval"
 export { lookup, sections, type Choose } from "./retrieval"
 export async function answer(
@@ -49,13 +50,16 @@ export async function answer(
     return reply("courtesy", "Take care. You can come back here whenever you need help with a shift.")
   if (/^(?:help|what can you do|how can you help(?: me)?|what do you do|what can i ask(?: you)?)[\s!?.]*$/i.test(social || clean))
     return reply("help", "I can look up approved procedures, summarize handovers, and check training or shift information you have access to. Try “What is the early check-in procedure?” or “Show the last handover.”")
-  if (/^(?:why|tell me more|more detail|what next|what happens next)[\s!?.]*$/i.test(clean)) {
+  const guided = guidedReply(view, u, hotel, clean)
+  if (guided) return { ...item, ...guided }
+  if (/^(?:why|tell me more|more detail|what next|what happens next|next step|previous step)[\s!?.]*$/i.test(clean)) {
     const previous = view.queries.filter(x => x.by === u.id).sort((a, b) => b.at - a.at)[0]
     const policy = previous?.source && policyState(view, u, hotel).find(p => p.id === previous.source)
     if (policy) {
       const parts = sections(policy)
       const index = Math.max(0, (previous?.section || 1) - 1)
-      const next = /next/i.test(clean) && parts[index + 1] ? index + 1 : index
+      if (/next/i.test(clean) && !parts[index + 1]) return reply("complete", "That is the last section of “" + policy.title + "”. Open the procedure to review it in full.")
+      const next = /previous/i.test(clean) ? Math.max(0, index - 1) : /next/i.test(clean) && parts[index + 1] ? index + 1 : index
       if (parts[next]) return { ...reply("policy", "The approved guidance in “" + policy.title + "” says:\n\n" + parts[next]), source: policy.id, section: next + 1 }
     }
     return reply("clarify", "Which part would you like to explore? Tell me the procedure, shift or training topic, and I can check it.")

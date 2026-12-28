@@ -128,3 +128,14 @@ test("Guide handles everyday conversation and app help without a provider", asyn
   assert.equal((await ask("What can you do?")).intent, "help")
   assert.match((await ask("How do I export CSV?")).answer, /Reports/)
 })
+
+test("Guided actions open review flows and keep personal records scoped", async () => {
+  assert.equal((await ask("Can I swap my Friday shift?")).intent, "swapdraft")
+  assert.equal((await ask("Report a maintenance issue")).intent, "reportdraft")
+  assert.equal((await ask("The sink is leaking")).intent, "reportdraft")
+  const staff = getUser(data, "m0"), scoped = visible(data, staff)
+  const result = await answer(scoped, staff, "h0", "Show my training progress")
+  assert.equal(result.intent, "mytraining")
+  assert.equal((await answer(scoped, staff, "h0", "Show my shift checklist")).intent, "myshift")
+  assert.equal(scoped.queries.length, visible(data, staff).queries.length)
+})

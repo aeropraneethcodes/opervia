@@ -116,3 +116,15 @@ test("Greetings respond locally without a provider and do not swallow questions"
   }
   assert.equal((await ask("Hi, what is checkout time?")).intent, "policy")
 })
+
+test("Guide handles everyday conversation and app help without a provider", async () => {
+  for (const q of ["hello", "Hi there!", "Good morning", "good afternoon!"]) {
+    const result = await ask(q)
+    assert.equal(result.intent, "greeting")
+    assert.equal(result.provider, undefined)
+  }
+  assert.equal((await ask("Hello, how are you?")).intent, "greeting")
+  assert.equal((await ask("Thank you")).intent, "courtesy")
+  assert.equal((await ask("What can you do?")).intent, "help")
+  assert.match((await ask("How do I export CSV?")).answer, /Reports/)
+})

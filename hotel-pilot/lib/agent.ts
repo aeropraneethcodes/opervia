@@ -13,7 +13,7 @@ import {
   recommendations,
 } from "./model"
 import { cases } from "./cases"
-import { lookup, rankTitle, type Choose } from "./retrieval"
+import { lookup, rankTitle, sections, type Choose } from "./retrieval"
 export { lookup, sections, type Choose } from "./retrieval"
 export async function answer(
   s: State,
@@ -36,8 +36,42 @@ export async function answer(
     intent: "unknown",
   }
   const reply = (intent: string, answer: string) => ({ ...item, intent, answer })
-  if (/^(hi|hello|hey|howdy|good morning|good afternoon|good evening)( there)?[\s!.,?]*$/i.test(q.trim()))
-    return reply("greeting", "Hi! I can look up " + hotelName + "’s approved procedures, shift handovers, and training records. What would you like to check?")
+  const clean = q.trim().replace(/[’‘]/g, "'")
+  const greeting = /^(?:hi|hello|hey|howdy|good (?:morning|afternoon|evening))(?:\s+there)?[\s!.,?]*$/i
+  const social = clean.replace(/^(?:hi|hello|hey|good (?:morning|afternoon|evening))[\s!,.]+/i, "").trim()
+  if (greeting.test(clean))
+    return reply("greeting", "Hello! What can I help you with today? I can find approved procedures, check handovers or help with training at " + hotelName + ".")
+  if (/^(?:how are you|how's it going|how are things|how do you do)[\s!?.]*$/i.test(social))
+    return reply("greeting", "I'm here and ready to help. What's happening on your shift?")
+  if (/^(?:thanks|thank you|thanks a lot|thank you so much|cheers)(?: so much)?[\s!.,]*$/i.test(clean))
+    return reply("courtesy", "You're welcome. Let me know if you need a hand with anything else.")
+  if (/^(?:bye|goodbye|see you|see you later|good night)[\s!.,]*$/i.test(clean))
+    return reply("courtesy", "Take care. You can come back here whenever you need help with a shift.")
+  if (/^(?:help|what can you do|how can you help(?: me)?|what do you do|what can i ask(?: you)?)[\s!?.]*$/i.test(social || clean))
+    return reply("help", "I can look up approved procedures, summarize handovers, and check training or shift information you have access to. Try “What is the early check-in procedure?” or “Show the last handover.”")
+  if (/^(?:why|tell me more|more detail|what next|what happens next)[\s!?.]*$/i.test(clean)) {
+    const previous = view.queries.filter(x => x.by === u.id).sort((a, b) => b.at - a.at)[0]
+    const policy = previous?.source && policyState(view, u, hotel).find(p => p.id === previous.source)
+    if (policy) {
+      const parts = sections(policy)
+      const index = Math.max(0, (previous?.section || 1) - 1)
+      const next = /next/i.test(clean) && parts[index + 1] ? index + 1 : index
+      if (parts[next]) return { ...reply("policy", "The approved guidance in “" + policy.title + "” says:\n\n" + parts[next]), source: policy.id, section: next + 1 }
+    }
+    return reply("clarify", "Which part would you like to explore? Tell me the procedure, shift or training topic, and I can check it.")
+  }
+  if (/^how (?:do|can) i (?:invite|add) (?:a |an |my )?(?:staff|employee|team|person)/i.test(clean))
+    return reply("help", canManage(u)
+      ? "Open Team, choose Add team member, and create an invitation for the right property and role. Share the private invitation with the employee."
+      : "Ask your property manager for a private invitation. They can add you from Team.")
+  if (/^how (?:do|can) i (?:export|download|save).*(?:csv|report|data)/i.test(clean))
+    return reply("help", canManage(u)
+      ? "Open Reports and choose Export observations CSV. Check the selected property before downloading."
+      : "A manager can export the property’s observations from Reports.")
+  if (/^how (?:do|can) i (?:start|end|finish) (?:a |my |the )?shift/i.test(clean))
+    return reply("help", "Open Shifts to start your shift or review the active one. Before ending it, add a handover for the next team.")
+  if (/^how (?:do|can) i (?:start|open|practice|complete) (?:a |my |the )?(?:training|lesson|exercise|practice)/i.test(clean))
+    return reply("help", "Open Training, select your assignment and choose Start practice. Work through the conversation, then review the feedback. A supervisor can observe the skill for sign-off.")
   if (
     /\b(briefing|overview|prioriti\w*|summary|attention|focus|first today|what should i do next|start my day|start my shift)\b/.test(
       what,
@@ -278,6 +312,6 @@ export async function answer(
     "unknown",
     "I couldn’t verify that in the approved procedures for " +
       hotelName +
-      ". Ask the duty manager before making a commitment.",
+      ". Try naming the procedure or situation, such as “early check-in.” If the decision is urgent or needs approval, check with the duty manager.",
   )
 }

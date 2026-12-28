@@ -1,6 +1,7 @@
 "use client"
 import { PilotInsights } from "./pilot-insights"
 import { AssistantMark } from "./assistant-mark"
+import { TrainingArtwork } from "./training-artwork"
 import { easternHour, Lighting, useLight } from "./scene"
 import { useState, useRef, useEffect } from "react"
 import {
@@ -124,7 +125,7 @@ export function Overview() {
               </button>
             )}
             <button onClick={() => go("Ask Stayline")}>
-              <Sun size={16} /> Ask Stayline
+              <Sun size={16} /> Ask the guide
             </button>
           </div>
         </div>
@@ -420,7 +421,6 @@ export function AssignmentRows({ list }: { list: Assignment[] }) {
     <Empty>There are no assignments in this view.</Empty>
   )
 }
-const pictures = ["/desk.webp", "/rooms.webp", "/lead.webp"]
 function Featured({ a }: { a?: Assignment }) {
   const { s, open, go } = useApp()
   if (!a)
@@ -435,10 +435,7 @@ function Featured({ a }: { a?: Assignment }) {
   const l = lessonFor(s, a.lesson)
   return (
     <div className="featured">
-      <div
-        className="banner"
-        style={{ backgroundImage: "url(" + pictures[roles.indexOf(l.role)] + ")" }}
-      />
+      <TrainingArtwork role={l.role} />
       <div className="pad stack">
         <small>
           {l.role} · Due {today(a.due)}
@@ -513,10 +510,7 @@ function Training() {
               key={l.id}
               onClick={() => open("lesson", l.id, "hotel" in l ? String(l.hotel) : undefined)}
             >
-              <div
-                className="banner"
-                style={{ backgroundImage: "url(" + pictures[roles.indexOf(l.role)] + ")" }}
-              />
+              <TrainingArtwork role={l.role} />
               <div className="pad">
                 <small>
                   {l.role} · {count(l.steps.length, "step")}
@@ -766,8 +760,8 @@ function Assistant() {
   return (
     <div className="stack chat">
       <Heading
-        title="Ask Stayline"
-        sub="A quick hand with your property’s procedures, shifts and training."
+        title="Stayline Guide"
+        sub="Find approved answers, review a handover or plan the next training step."
       >
         {history.length > 0 && (
           <button
@@ -798,7 +792,7 @@ function Assistant() {
             <div className="chatEmpty">
               <AssistantMark />
               <h2>What can I help with?</h2>
-              <p className="guide-intro">I’m Stayline Guide. Ask about your shift or pick a question to get started.</p>
+              <p className="guide-intro">Ask about a hotel procedure, a shift handover or a training assignment. I’ll check the records you can access.</p>
               <div className="suggestions">
                 {suggestions.map((v) => (
                   <button key={v} className="btn" disabled={busy} onClick={() => ask(v)}>

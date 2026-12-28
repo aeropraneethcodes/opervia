@@ -1952,3 +1952,34 @@ body:has(dialog[open]) {
 }
 .chatEmpty > .assistant-mark { width: 106px; height: 106px; flex-basis: 106px; }
 .assistant-mark .cube-body { transform-origin: 48px 48px; }
+
+/* Illustrated practice covers and staff initials */
+.training-art {
+  position: relative;
+  height: clamp(130px, 13vw, 200px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #efe9dc;
+  color: #38516a;
+}
+.training-art svg { width: min(100%, 420px); height: 100%; }
+.training-art span {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  color: #38516a;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .025em;
+}
+.avatar-initials {
+  display: inline-grid;
+  place-items: center;
+  background: #dce7f5;
+  color: #244364;
+  font-weight: 650;
+  letter-spacing: .01em;
+  flex: none;
+}

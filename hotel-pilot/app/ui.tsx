@@ -106,28 +106,10 @@ export function Sun({ size = 19 }: { size?: number }) {
   )
 }
 export function Avatar({ p, size = 38 }: { p?: Person; size?: number }) {
+  const initials = (p?.name || "Team member").trim().split(/\s+/).map(n => n[0]).slice(0, 2).join("").toUpperCase()
   return (
-    <span
-      className="avatar"
-      aria-hidden
-      style={{
-        width: size,
-        height: size,
-        ...(p?.avatar != null
-          ? {
-              backgroundImage: "url(/team.webp)",
-              backgroundPosition: (p.avatar % 3) * 50 + "% " + Math.floor(p.avatar / 3) * 50 + "%",
-            }
-          : {}),
-      }}
-    >
-      {p?.avatar == null
-        ? (p?.name || "Team member")
-            .split(" ")
-            .map((n) => n[0])
-            .slice(0, 2)
-            .join("")
-        : ""}
+    <span className="avatar avatar-initials" aria-hidden style={{ width: size, height: size }}>
+      {initials}
     </span>
   )
 }

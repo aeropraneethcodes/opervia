@@ -16,9 +16,9 @@ import { type Assignment } from "@/lib/model"
 import { workflows, workflowScore } from "@/lib/workflows"
 import { useApp, ModalShell, Tag } from "./ui"
 
-type Mode = "Simulation" | "Workflow" | "Rehearsal"
+type Mode = "Conversation" | "Workflow" | "Talk it through"
 export function Practice({ l, a }: { l: Scenario; a?: Assignment }) {
-  const [mode, setMode] = useState<Mode>("Simulation")
+  const [mode, setMode] = useState<Mode>("Conversation")
   const flow = l.custom ? undefined : workflows[l.id]
   return (
     <ModalShell title={l.title}>
@@ -26,9 +26,9 @@ export function Practice({ l, a }: { l: Scenario; a?: Assignment }) {
         <div className="practiceModes" aria-label="Practice format">
           {(
             [
-              ["Simulation", MessageCircle],
+              ["Conversation", MessageCircle],
               ["Workflow", ListOrdered],
-              ["Rehearsal", Mic],
+              ["Talk it through", Mic],
             ] as const
           )
             .filter(([name]) => name !== "Workflow" || !!flow)
@@ -40,9 +40,9 @@ export function Practice({ l, a }: { l: Scenario; a?: Assignment }) {
             ))}
         </div>
       )}
-      {mode === "Simulation" && <Simulation l={l} a={a} />}
+      {mode === "Conversation" && <Simulation l={l} a={a} />}
       {mode === "Workflow" && flow && <Workflow l={l} a={a} />}
-      {mode === "Rehearsal" && <Rehearsal l={l} />}
+      {mode === "Talk it through" && <Rehearsal l={l} />}
     </ModalShell>
   )
 }
@@ -52,6 +52,7 @@ function Simulation({ l, a }: { l: Scenario; a?: Assignment }) {
   const [initial] = useState(() => a?.draft || [])
   const [answers, record] = useState<number[]>(initial)
   const [choice, pick] = useState(-1)
+  const [firstChoice, setFirstChoice] = useState<number | null>(null)
   const [checked, check] = useState(false)
   const [hint, show] = useState(false)
   const [score, result] = useState<number | null>(null)
@@ -62,15 +63,17 @@ function Simulation({ l, a }: { l: Scenario; a?: Assignment }) {
     result(null)
     record([])
     pick(-1)
+    setFirstChoice(null)
     check(false)
     show(false)
   }
   async function next() {
     if (!checked) {
+      if (firstChoice === null) setFirstChoice(choice)
       check(true)
       return
     }
-    const list = [...answers, choice]
+    const list = [...answers, firstChoice ?? choice]
     if (list.length < l.steps.length) {
       if (
         a &&
@@ -79,6 +82,7 @@ function Simulation({ l, a }: { l: Scenario; a?: Assignment }) {
         return
       record(list)
       pick(-1)
+      setFirstChoice(null)
       check(false)
       show(false)
     } else if (a) {
@@ -181,6 +185,14 @@ function Simulation({ l, a }: { l: Scenario; a?: Assignment }) {
             </p>
           )}
           <p>{step.why}</p>
+          {choice !== step.answer && <>
+            <small>Suggested response</small>
+            <p>{step.choices[step.answer]}</p>
+            <button className="btn" type="button" onClick={() => { pick(-1); check(false) }}>
+              <RotateCcw size={16} /> Rehearse this decision
+            </button>
+            <small>Your first response counts toward the assignment score.</small>
+          </>}
         </div>
       )}
       <button className="btn primary" disabled={choice < 0 || busy} onClick={next}>

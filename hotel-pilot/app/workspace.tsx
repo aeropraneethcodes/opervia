@@ -376,13 +376,13 @@ export default function Workspace({
                     return (
                       <button
                         key={p}
-                        title={p}
-                        aria-label={p}
+                        title={p === "Ask Stayline" ? "Stayline Guide" : p}
+                        aria-label={p === "Ask Stayline" ? "Stayline Guide" : p}
                         aria-current={p === page ? "page" : undefined}
                         onClick={() => go(p)}
                       >
                         <Icon size={19} />
-                        <span>{p}</span>
+                        <span>{p === "Ask Stayline" ? "Stayline Guide" : p}</span>
                         {!!n && <em>{n}</em>}
                       </button>
                     )
